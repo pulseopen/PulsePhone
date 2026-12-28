@@ -1,4 +1,7 @@
-![PulsePhone logo](assets/pulsephone.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pulsephone-dark.png">
+  <img alt="PulsePhone logo" src="assets/pulsephone.png">
+</picture>
 
 # PulsePhone
 
