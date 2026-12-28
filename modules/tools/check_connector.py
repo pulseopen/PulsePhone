@@ -70,7 +70,7 @@ def net_value(name, ref, pin, isolated):
 def board_map(ref):
     import pcbnew
     from collections import Counter
-    board = pcbnew.LoadBoard(str(ROOT / "main_board_routed/pulsephone_main_board.kicad_pcb"))
+    board = pcbnew.LoadBoard(str(ROOT / "main_board/pulsephone_main_board.kicad_pcb"))
     connector = board.FindFootprintByReference(ref)
     if not connector:
         raise ValueError(f"no routed footprint for {ref}")

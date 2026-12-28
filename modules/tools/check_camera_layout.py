@@ -1,5 +1,5 @@
 """Checks the camera board against the limits of the phone and the camera cable. Run with KiCad's Python.
-The numbers come from the brief (codex_jobs/briefs/08), not from the layout script. Page coordinates in mm, seen from the outer side."""
+The numbers come from the brief (the design brief), not from the layout script. Page coordinates in mm, seen from the outer side."""
 import pcbnew, os, sys, math
 MOD = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); b = pcbnew.LoadBoard(sys.argv[1] if len(sys.argv) > 1 else os.path.join(MOD, "camera", "camera.kicad_pcb"))
 mm = lambda v: v/1e6; V = lambda x, y: pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)); bad = []
