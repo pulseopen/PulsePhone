@@ -1,0 +1,86 @@
+== BAT
+cells 73905 its 755 res 9.7e-7
+  U4.10  1.59 A  drop avg 21.1 mV  worst pin 21.2 mV
+  U1.10  1.31 A  drop avg 17.4 mV  worst pin 17.4 mV
+  L2.1   1.79 A  drop avg 34.1 mV  worst pin 34.1 mV
+  heat in copper 0.117 W
+  busiest via 0.83 A at (164.2,68.2)
+  density 3.04 A/mm layer 0 at (166.2,69.0)
+  density 2.45 A/mm layer 3 at (165.4,85.6)
+  density 2.27 A/mm layer 0 at (157.8,118.4)
+  density 2.16 A/mm layer 0 at (126.4,32.4)
+  density 1.62 A/mm layer 0 at (164.0,91.0)
+== V38
+cells 102601 its 1335 res 9.2e-7
+  A3.71  1.05 A  drop avg 10.2 mV  worst pin 10.2 mV
+  heat in copper 0.011 W
+  busiest via 0.29 A at (158.1,113.8)
+  density 1.33 A/mm layer 0 at (157.2,114.8)
+  density 0.71 A/mm layer 3 at (158.6,69.0)
+  density 0.55 A/mm layer 3 at (162.2,70.8)
+  density 0.39 A/mm layer 3 at (157.0,58.2)
+  density 0.38 A/mm layer 3 at (147.2,54.4)
+== V5
+cells 42263 its 1197 res 9.4e-7
+  J4.23  0.40 A  drop avg 72.6 mV  worst pin 73.0 mV
+  J5.2   0.50 A  drop avg 97.6 mV  worst pin 97.6 mV
+  F3.1   0.20 A  drop avg 100.1 mV  worst pin 100.1 mV
+  J3.13  0.10 A  drop avg 1.4 mV  worst pin 1.4 mV
+  heat in copper 0.098 W
+  busiest via 1.10 A at (123.7,40.1)
+  density 2.61 A/mm layer 3 at (103.8,86.2)
+  density 1.97 A/mm layer 3 at (108.2,80.2)
+  density 1.88 A/mm layer 3 at (104.4,100.6)
+  density 1.83 A/mm layer 3 at (104.8,90.2)
+  density 1.83 A/mm layer 3 at (104.4,94.4)
+== V33
+cells 87935 its 1852 res 9.5e-7
+  J9.2   2.00 A  drop avg 24.1 mV  worst pin 24.7 mV
+  heat in copper 0.048 W
+  busiest via 0.37 A at (117.0,119.7)
+  density 2.26 A/mm layer 3 at (111.4,118.8)
+  density 1.81 A/mm layer 0 at (160.6,90.8)
+  density 1.68 A/mm layer 0 at (117.2,119.2)
+  density 1.55 A/mm layer 0 at (117.2,135.8)
+  density 1.25 A/mm layer 3 at (111.8,98.2)
+== NEG
+cells 3093 its 237 res 7.4e-7
+  Q1.4   4.70 A  drop avg 4.2 mV  worst pin 4.2 mV
+  heat in copper 0.020 W
+  busiest via 0.00 A at (162.7,81.5)
+  density 2.95 A/mm layer 0 at (166.6,73.8)
+  density 2.75 A/mm layer 0 at (164.8,77.4)
+  density 0.00 A/mm layer 0 at (161.0,83.0)
+  density 0.00 A/mm layer 0 at (159.6,78.6)
+== QD
+cells 897 its 36 res 6.3e-7
+  Q2.1   4.70 A  drop avg 2.8 mV  worst pin 3.0 mV
+  heat in copper 0.013 W
+  busiest via 0.00 A at (101.0,26.0)
+  density 2.64 A/mm layer 0 at (164.8,80.4)
+== GND
+cells 1178482 its 1015 res 9.7e-7
+  A3.9   1.05 A  drop avg 3.5 mV  worst pin 3.6 mV
+  U4.15  0.54 A  drop avg 3.4 mV  worst pin 3.4 mV
+  J9.1   2.00 A  drop avg 4.2 mV  worst pin 4.4 mV
+  U1.15  0.31 A  drop avg 2.8 mV  worst pin 2.9 mV
+  U3.2   0.89 A  drop avg 4.3 mV  worst pin 4.4 mV
+  J4.4   0.40 A  drop avg 4.0 mV  worst pin 4.1 mV
+  J5.4   0.50 A  drop avg 3.8 mV  worst pin 3.8 mV
+  heat in copper 0.022 W
+  busiest via 1.29 A at (166.2,82.8)
+  density 4.83 A/mm layer 0 at (167.0,81.8)
+  density 1.49 A/mm layer 0 at (124.1,36.5)
+  density 0.63 A/mm layer 0 at (110.9,119.9)
+  density 0.62 A/mm layer 0 at (110.9,124.4)
+  density 0.61 A/mm layer 0 at (110.3,128.9)
+== VBUS
+cells 7761 its 713 res 8.0e-7
+  U5.4   1.00 A  drop avg 17.6 mV  worst pin 17.6 mV
+  heat in copper 0.018 W
+  busiest via 0.00 A at (135.5,149.4)
+  density 2.29 A/mm layer 0 at (148.6,143.0)
+  density 2.13 A/mm layer 0 at (142.4,146.6)
+  density 2.01 A/mm layer 0 at (144.6,143.2)
+  density 0.04 A/mm layer 0 at (138.8,148.4)
+  density 0.00 A/mm layer 0 at (134.4,148.8)

@@ -1,0 +1,53 @@
+﻿Item #,Designator,Qty,Manufacturer,Mfg Part #,Distributor Part #,Description / Value,Package/Footprint,Type,Your Instructions / Notes
+1,"A1, A2, A3",3,Hirose,DF40C-90DS-0.4V(51),LCSC C2911197,"Board-to-board receptacle, 90 pin, 0.4 mm (computer module sockets)",DF40C-90DS,SMD,
+2,"J3, J4, J5, J8",4,Hirose,DF40C-34DS-0.4V(51),LCSC C5342614,"Board-to-board receptacle, 34 pin, 0.4 mm (module sockets)",DF40C-34DS,SMD,
+3,J9,1,TE Connectivity,2199119-4,LCSC C5163551,"M.2 socket, Key E, 3.2 mm high (Wi-Fi card)",TE 2199119,SMD,Do not substitute without asking.
+4,H5,1,Wurth Elektronik,9774015243R,Mouser 710-9774015243R,"Solder-down spacer, M2 thread, 1.5 mm high (Wi-Fi card screw)","WA-SMSI, 5.3 mm pad, 3.0 mm hole",SMD,Fits a 3.0 mm unplated hole.
+5,J1,1,Korean Hroparts (HRO),TYPE-C-31-M-12,LCSC C165948,"USB-C receptacle, USB 2.0, 16 pin",TYPE-C-31-M-12,SMD,Part number taken from the footprint name.
+6,J2,1,JST,BM05B-SRSS-TB(LF)(SN),LCSC C160391,"Header, 5 pin, 1.0 mm, vertical SMD (serial connector)",JST SH 1x05 vertical,SMD,Changed in the routing work; the committed schematic still shows a 2.54 mm header.
+7,J7,1,Hirose,DM3AT-SF-PEJM5,LCSC C114218,"microSD socket, push-push, card detect",DM3AT-SF-PEJM5,SMD,Part number taken from the footprint name.
+8,SW1,1,Panasonic,EVQ-P7A01P,Digi-Key / Mouser 667-EVQP7A01P,Side push button (on/off),EVQ-P7A01P,SMD,Part number taken from the footprint name.
+9,SW2,1,C&K,PCM12SMTR,LCSC C221841,"Slide switch, SPDT (boot select)",PCM12,SMD,
+10,U1,1,Texas Instruments,TPS63021DSJT,LCSC C2070616,"Buck-boost converter, fixed 3.3 V",VSON-14 (DSJ) 3x4 mm,SMD,"Same chip as TPS63021DSJR in the schematic, on a smaller reel. Either is fine."
+11,U4,1,Texas Instruments,TPS63020DSJR,LCSC C15483,"Buck-boost converter, adjustable",VSON-14 (DSJ) 3x4 mm,SMD,
+12,U2,1,Texas Instruments,PCM5102APWR,Digi-Key 296-36707-1-ND,"Audio DAC, stereo, I2S",TSSOP-20,SMD,"If unavailable, ask before using PCM5100APWR (LCSC C131154, 481 in stock): same package and pinout, more background noise (100 dB against 112 dB)."
+13,U3,1,Microchip,MIC2877-5.0YFT-TR,Mouser 579-MIC28775.0YFT-TR,5 V boost converter,UQFN-8 2x2 mm,SMD,Fixed 5.0 V version only. The -A (adjustable) version will not work on this board. Factory lead time is about a year.
+14,U5,1,TOP POWER ASIC,TP4056-42-ESOP8,LCSC C16581,"Li-ion charger, 1 A, 4.2 V",ESOP-8,SMD,
+15,U6,1,Abracon,AB-557-03-HCHC-F-L-C-T,Digi-Key 535-12017-1-ND,"PCIe clock generator, dual 100 MHz HCSL",QFN-14 3.2x2.5 mm,SMD,Exact part only.
+16,U7,1,Texas Instruments,BQ29728DSER,LCSC C3682679,Single-cell battery protector,WSON-6 1.5x1.5 mm,SMD,Exact part only: other BQ297xx versions trip at different limits.
+17,U8,1,Analog Devices / Maxim,MAX17048G+T10,LCSC C2682616,"Battery gauge, single cell, I2C",TDFN-8-EP 2x2 mm (T822+3),SMD,TDFN version only. Do not use MAX17048X+ (ball package) or MAX17049 (two cells).
+18,"Q1, Q2",2,Texas Instruments,CSD13202Q2,LCSC C187839,"N-channel MOSFET, 12 V",SON 2x2 mm (DQK),SMD,
+19,"D4, D6",2,MDD,SS14,LCSC C2480,"Schottky diode, 40 V, 1 A",SMA,SMD,
+20,"D5, D7, D8",3,Hubei KENTO,KT-0805R,LCSC C2295,"LED, red",0805,SMD,"Red because its low voltage lights from the 3.3 V rail through a diode; blue, white and most green ones may not."
+21,"F1, F2, F3",3,Bourns,MF-PSMF020X-2,LCSC C89657,"Resettable fuse, 0.2 A hold, 0.5 A trip, 9 V",0805,SMD,"Replaces 0805L020YR, which showed 0 at Newark, TME, RS and Sager. Same size, same 0.2 A hold and 0.5 A trip."
+22,FB1,1,Murata,BLM18PG121SN1D,LCSC C14709,"Ferrite bead, 120 ohm at 100 MHz, 2 A",0603,SMD,
+23,"FB2, FB3, FB4, FB5",4,Murata,BLM15BA330SN1D,LCSC C88961,"Ferrite bead, 33 ohm at 100 MHz",0402,SMD,
+24,L2,1,Wurth Elektronik,74405042010,Mouser 710-74405042010,"Power inductor, 1 uH, 20%, 4 A","WE-LQSH 4020, 4x4x2 mm",SMD,"This is the part the board's pads were drawn for. If unavailable, ask before using cjiang FNR4020S1R0MT (LCSC C167822, 1,390 in stock)."
+25,"L3, L4",2,Wurth Elektronik,74405042015,Mouser 710-74405042015,"Power inductor, 1.5 uH, 20%, 3.2 A, saturation 8.7 A","WE-LQSH 4020, 4x4x2 mm",SMD,"This is the part the board's pads were drawn for. If unavailable, ask before using cjiang FNR4020S1R5MT (LCSC C167824, 2,190 in stock)."
+26,"C2, C3, C6, C12, C13, C33, C34, C45, C46, C53, C55, C57, C66, C67",14,Samsung,CL10A106MA8NRNC,LCSC C96446,"Capacitor, 10 uF, 25 V, X5R, 20%",0603,SMD,
+27,"C4, C5, C60, C63",4,Samsung,CL10A225KO8NNNC,LCSC C23630,"Capacitor, 2.2 uF, 16 V, X5R, 10%",0603,SMD,
+28,"C8, C9, C10, C11, C20, C21, C23, C24, C25, C27, C28, C30, C31, C35, C36, C37, C50, C69, C70, C71",20,Samsung,CL21A226MAQNNNE,LCSC C45783,"Capacitor, 22 uF, 25 V, X5R, 20%",0805,SMD,
+29,"C22, C26, C29, C32, C48",5,Samsung,CL21A226MOCLRNC,LCSC C398815,"Capacitor, 22 uF, 16 V, X5R, 20%, 0.95 mm maximum height",0805,SMD,Low profile: these sit under the modules. Do not replace with a taller part.
+30,"C14, C15, C16, C17, C18, C19",6,Samsung,CL21B104KBCNNNC,LCSC C1711,"Capacitor, 100 nF, 50 V, X7R, 10%",0805,SMD,
+31,"C43, C44, C47, C49, C51, C52, C54, C56, C59, C61, C62, C68, C72, C73",14,Yageo,CC0603KRX7R9BB104,LCSC C14663,"Capacitor, 100 nF, 50 V, X7R, 10%",0603,SMD,
+32,C58,1,Samsung,CL10B105KA8NNNC,LCSC C29936,"Capacitor, 1 uF, 25 V, X7R, 10%",0603,SMD,
+33,"C64, C65",2,Samsung,CL05B104KO5NNNC,LCSC C1525,"Capacitor, 100 nF, 16 V, X7R, 10%",0402,SMD,
+34,R1,1,UNI-ROYAL,0603WAF1004T5E,LCSC C22935,"Resistor, 1 Mohm, 1%",0603,SMD,
+35,"R2, R3",2,UNI-ROYAL,0805W8F5101T5E,LCSC C27834,"Resistor, 5.1 kohm, 1%",0805,SMD,
+36,R4,1,UNI-ROYAL,0805W8F1201T5E,LCSC C17379,"Resistor, 1.2 kohm, 1%",0805,SMD,
+37,"R21, R32, R33, R34",4,UNI-ROYAL,0603WAF1002T5E,LCSC C25804,"Resistor, 10 kohm, 1%",0603,SMD,
+38,R7,1,UNI-ROYAL,0805W8F1104T5E,LCSC C62137,"Resistor, 1.1 Mohm, 1%",0805,SMD,Sets a supply voltage: keep 1%.
+39,"R8, R13, R14",3,UNI-ROYAL,0805W8F1001T5E,LCSC C17513,"Resistor, 1 kohm, 1%",0805,SMD,
+40,R9,1,UNI-ROYAL,0805W8F1743T5E,LCSC C17493,"Resistor, 174 kohm, 1%",0805,SMD,Sets a supply voltage: keep 1%.
+41,R10,1,UNI-ROYAL,0805W8F1004T5E,LCSC C17514,"Resistor, 1 Mohm, 1%",0805,SMD,
+42,R11,1,UNI-ROYAL,0805W8F5102T5E,LCSC C17737,"Resistor, 51 kohm, 1%",0805,SMD,Sets a supply voltage: keep 1%.
+43,R12,1,UNI-ROYAL,0805W8F1002T5E,LCSC C17414,"Resistor, 10 kohm, 1%",0805,SMD,
+44,"R15, R16, R17, R18, R19, R22, R23, R24, R25",9,UNI-ROYAL,0603WAF4701T5E,LCSC C23162,"Resistor, 4.7 kohm, 1%",0603,SMD,
+45,"R5, R20, R26, R41",4,UNI-ROYAL,0603WAF1003T5E,LCSC C25803,"Resistor, 100 kohm, 1%",0603,SMD,
+46,R42,1,UNI-ROYAL,0603WAF2703T5E,LCSC C22965,"Resistor, 270 kohm, 1%",0603,SMD,
+47,"R28, R29, R30, R31",4,UNI-ROYAL,0402WGF499JTCE,LCSC C25120,"Resistor, 49.9 ohm, 1%",0402,SMD,
+48,R35,1,UNI-ROYAL,0603WAF3300T5E,LCSC C23138,"Resistor, 330 ohm, 1%",0603,SMD,
+49,R36,1,UNI-ROYAL,0603WAF2201T5E,LCSC C4190,"Resistor, 2.2 kohm, 1%",0603,SMD,
+50,"R37, R38",2,UNI-ROYAL,0603WAF5104T5E,LCSC C13320,"Resistor, 5.1 Mohm, 1%",0603,SMD,
+51,"R39, R40",2,UNI-ROYAL,0603WAF330JT5E,LCSC C23140,"Resistor, 33 ohm, 1%",0603,SMD,
+52,R27,0,,,,"Resistor, 0 ohm",0402,SMD,DO NOT FIT

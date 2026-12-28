@@ -1,0 +1,10 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "mdt") (type "KiCad") (uri "${KIPRJMOD}/mdt.pretty") (options "") (descr ""))
+	(lib (name "DF40-34P") (type "KiCad") (uri "${KIPRJMOD}/../footprints/DF40-34P") (options "") (descr ""))
+	(lib (name "EVQ-P7A01P") (type "KiCad") (uri "${KIPRJMOD}/../footprints/EVQ-P7A01P.pretty") (options "") (descr ""))
+	(lib (name "MIC2877-5.0YFT-TR") (type "KiCad") (uri "${KIPRJMOD}/../footprints/MIC2877-5.0YFT-TR.pretty") (options "") (descr ""))
+	(lib (name "PCM5102-DAC") (type "KiCad") (uri "${KIPRJMOD}/../footprints/PCM5102-DAC") (options "") (descr ""))
+	(lib (name "TPS63020") (type "KiCad") (uri "${KIPRJMOD}/../footprints/TPS63020") (options "") (descr ""))
+	(lib (name "PulsePhone") (type "KiCad") (uri "${KIPRJMOD}/../footprints/PulsePhone.pretty") (options "") (descr ""))
+)
