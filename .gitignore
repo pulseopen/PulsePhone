@@ -1,3 +1,17 @@
-# OS generated files
+# KiCad files made by the program
+*.kicad_prl
+*.lck
+~*
+fp-info-cache
+*-backups/
+_restore_backup_*/
+_autosave-*
+*-bak
+*.bak
+.history/
+
+# Other
 .DS_Store
-**/._.DS_Store
+._*
+__pycache__/
+*.pyc
