@@ -1,8 +1,10 @@
-# PulsePhone case, fourth version (narrower)
+# PulsePhone case
 
-**Do not print the full set yet.** The screen's cables should be measured on a real screen first, and the main board has not been built yet.
+Fits the EastRising ER-TFT050-10 5 inch touch screen. The older version for the Khadas TS050 is in `case_khadas_ts050/`.
 
-Size: 78.5 x 137 x 21.1 mm (the first version was 83.5 mm wide and 24.6 mm thick). The Wi-Fi screw hole is at (144.50, 127.70) on the main board.
+**Do not print the full set yet.** Print the front frame first and try it with a real screen: how tightly the screen's tails can fold is an estimate.
+
+Size: 78.5 x 139.7 x 22.1 mm. Board data: `main_board/`.
 
 ## Layers, from the front
 
@@ -45,34 +47,44 @@ The part positions match the routed main board: module connectors, USB, serial, 
 | What | Now | Where |
 |---|---|---|
 | Wi-Fi card | up to 3.9 mm above the board, no card chosen yet | `board.part` |
-| Screen's flex, tails and driver board | opening behind the lower end of the screen, placed from Khadas's 3D model | `tray.part`, `driver.part` |
+| Screen's tails and the display flat cable | placed from the maker's drawing and the board layouts, bends estimated | `tray.part`, `cable.part` |
 | Battery | 57 x 70 x 4.6 mm, plus 0.7 mm to swell and 4.5 mm spare length | `battery.part` |
-| Height above the board | 5.8 mm (computer module 5.13 mm, from a copy of its data sheet) | `board.part` |
+| Height above the board | 5.8 mm (computer module 5.13 mm, from its V3 data sheet, page 92. Placed with Variscite's 3D model, V3.1) | `board.part` |
 | Power switch tip | in the middle of a 1.35 mm high switch | `button.part` |
-| Camera head and folded cable | calculated from the maker's drawing, to be checked with a test fold | `camera.part`, `camera_plate.part` |
+| Camera head and folded cable | calculated from the maker's drawing, to be checked with a test fold. The cable runs between the two boards, 1.5 mm apart, over 1.25 mm high capacitors (C16, C22, C26, C29 on the main board). That leaves 0.25 mm for the cable | `camera.part`, `camera_plate.part` |
 | Way of making it | filament printer, PETG | every printed part |
 
 ## Chosen parts
 
-- Screen: Khadas TS050, 68.3 x 122.45 x 2.91 mm. Its cables leave the bottom edge. It sits 3 mm below the middle so the picture is centred.
+- Screen: EastRising ER-TFT050-10 with touch, 70.5 x 133 x 3.74 mm. Its tails leave the bottom edge.
 - Battery: 57 x 70 x 4.6 mm. The 60 x 92 x 5 mm pack does not fit together with the display board behind the screen.
-- Our display driver board is not designed yet. The space for it is about 32 x 29 mm, on the back of the screen.
+- Display boards: `modules/display_er` (behind the screen) and `modules/display_plug` (on J4), joined by a 30-way 0.5 mm flat cable, 15.5 mm wide.
+- Camera board: `modules/camera`, on J3. The camera's head goes through the hole in it and rests on the main board on an insulating pad, 1.65 mm thick at most including its adhesive.
 
-### Screen cables, from Khadas's 3D model `ts050-3d-v10.stp`
+### How the screen is held
 
-Seen from the back with the cable edge down. x is from the left glass edge, y is up from the cable edge, in mm.
+- **Front frame:** the glass drops in from the front and is taped to a ledge behind its edge (0.3 mm of tape, on the touch sensor's rim). There is 0.3 mm between the glass and the frame all round.
+- **Tails:** both leave the bottom end and fold onto the back of the screen. A slot 52 mm wide, hidden behind a 1.2 mm front lip, leaves about 1.6 mm past the glass for the fold.
+- **Display driver board:** lies on the tray's floor, over an opening for the tails. Low ribs place it on all sides. Hold it down with thin double-sided tape on the wide strip of floor at its left.
+- **Tails:** they fold up behind the screen, turn over the top edge of the driver board through a 2.5 mm slot, and plug in from above. Fit them before the main board.
+- **Flat cable:** from the driver board round the bottom edge of the main board to the plug board. It has about 1 mm to the main board and 1 mm to the case wall. Its right edge passes about 0.25 mm beside the display tail's connector, so keep it straight.
 
-| Cable | Where | Its connector on Khadas's board |
-|---|---|---|
-| Display, 12 wide | folds round the left side of the panel at x 2, y 16 to 28, and reaches in to x 9.9 | x 6.9 to 10.4, y 15.5 to 28.7 |
-| Touch, 5.5 wide | x 19.4 to 24.9, folds at y 1.2, runs up the back and ends at y 38. It widens to 15 between y 12 and 23, with a chip | x 18.5 to 25.8, y 36 to 39.1 |
+### The screen, from page 7 of its data sheet
 
-A third short strip, at x 53 to 58 and y 1 to 9.5, ends on the screen's own flex and does not need a connector.
-The glass is 1.05 mm thick and the panel behind it is about 2 mm smaller on each side. These are drawing sizes, so check them on a real screen.
+| What | Size |
+|---|---|
+| Glass | 133 x 70.5 x 1.1 mm |
+| Touch sensor | 123.4 x 69.5 mm, starts 4.8 mm from the tail end |
+| Panel | 117.43 x 64.6 mm |
+| Whole stack | 3.74 +/- 0.2 mm (the case leaves 4.24) |
+| Display tail | 30 contacts, 0.5 mm pitch, about 15.5 mm wide, reaches 78 mm past the glass |
+| Touch tail | 6 contacts, about 3.5 mm wide, reaches 54 mm past the glass |
+
+The folds are calculated, not tried. Behind the screen there is 1.7 mm for the tails. The touch tail's chip area is up to 1.5 mm thick, so a screen at the thick end of its tolerance leaves no spare room there. Measure this on the first screen.
 
 ## Modules that cannot go in backwards
 
-The connector allows it, so the outside of each module board has to prevent it. The `*_module.part` files are the largest outlines that fit.
+The connector allows it, so the outside of each module board has to prevent it. The files in `modules/` are the largest outlines that fit. `camera_module.part` now shows the real camera board, which has the same outside.
 Each has a long side that must be kept. Turned 180 degrees, it hits something:
 
 | Module | Stopped by |
@@ -84,6 +96,7 @@ Each has a long side that must be kept. Turned 180 degrees, it hits something:
 
 ## Known problems
 
+- The USB-C socket sits about 3.8 mm inside the edge. Check that your cable reaches.
 - The existing `display/` board does not fit: placed on J4, it covers about 10 mm of the Wi-Fi card, which stands higher than the connector's 1.5 mm gap.
 - The battery wires are soldered to two pads. The serial connector is reached with the back off.
 - Unplug the serial cable before you put the back on. The connector is 4.25 mm tall, but about 6.3 mm with the cable plugged in, and there is only 5.8 mm under the back.
@@ -98,7 +111,7 @@ Four flush M2 screws hold the back. They go into standoffs that also hold the bo
 - 4 M2 heat-set inserts (3.2 mm holes, up to 5 mm deep)
 - 4 M2 standoffs: 5 mm body, 3 mm stud, 4 mm across flats
 - 4 M2 x 5 flat-head screws (back)
-- 6 M2 x 3 screws (front frame)
+- 6 M2 x 3 screws (front frame), no longer
 - 4 M2 x 3 flat-head screws (plates)
 - thin foam tape for the screen and battery
 - foam or thin tape, 1 mm in total, above and below the speaker (above it, use a ring that is open in the middle)
@@ -110,13 +123,14 @@ The standoffs' studs reach only about 1.35 mm into the inserts, because the boar
 
 ## What sets the thickness
 
-Screen 2.91, battery 4.6 plus 0.7 to swell, board 1.65 plus 1.8 below it, and 5.8 above it for the computer module (5.13). The rest is plastic and tape.
+Screen 3.74 plus 0.5 behind it, battery 4.6 plus 0.7 to swell, board 1.65 plus 1.8 below it, and 5.8 above it for the computer module (5.13). The rest is plastic and tape.
 
 ## Checked on the model only
 
 - No overlaps between parts.
 - Each turned module is blocked.
-- The tray and the back need no print supports.
-- Walls are at least 0.8 mm, apart from the battery shield and the ledge under the plates (0.6 mm), the lettering, and the edges of the countersunk holes.
+- The front frame (printed front face up), the tray and the back need no print supports.
+- The tip of each frame screw hole almost touches the hidden corner of the glass pocket.
+- Walls are at least 0.75 mm, apart from the battery shield and the ledge under the plates (0.6 mm), the lettering, and the edges of the countersunk holes.
 
 Nothing has been printed. Strength, heat and drops are not checked. Have someone qualified check the battery space before use.

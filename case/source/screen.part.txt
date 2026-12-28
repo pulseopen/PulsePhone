@@ -1,29 +1,26 @@
 partdown 3
-part "Screen (Khadas TS050)" {
+part "Screen (EastRising ER-TFT050-10)" {
   material "Glass" (density: 2500 kg/m3)
   color "#1d2a33"
   bought
-  // Sizes from the maker's spec. Cables leave the bottom edge
-  param w = 68.3 mm in 55..76 mm "Screen width"
-  param h = 122.45 mm in 90..132 mm "Screen height"
-  param t = 2.91 mm in 1.2..6 mm "Screen thickness"
-  // rough: moved down so the picture sits in the middle, judged from a photo
-  param y = -3 mm in -4..4 mm "Screen, up or down"
-  sketch plan on xy { glass = rect(w, h, center: [0, y], corner: 2 mm) }
-  glass = extrude(plan, 1.05 mm)
-  // Behind the glass the panel is smaller
-  sketch panel_plan on xy(1 mm) { panel = rect(64.2 mm, 117 mm, center: [0, y + 0.72 mm]) }
-  panel = extrude(panel_plan, t - 1 mm)
-  // Flex stuck to the back, and the two cables that plug into our board
-  sketch flex_plan on xy(t - 0.05 mm) {
-    flex = rect(51.9 mm, 26.2 mm, center: [0, y - 46.2 mm])
-    display_root = rect(7 mm, 12 mm, center: [-28.5 mm, y - 39.1 mm])
-    all = flex + display_root
+  // Sizes from the maker's drawing, data sheet page 7, touch version. Tails leave the bottom edge
+  param w = 70.5 mm in 60..76 mm "Glass width"
+  param h = 133 mm in 100..136 mm "Glass height"
+  param t = 3.74 mm in 1.2..6 mm "Screen thickness"
+  param y = 0.9 mm in -4..4 mm "Screen, up or down"
+  sketch plan on xy { glass = rect(w, h, center: [0, y], corner: 2.8 mm) }
+  glass = extrude(plan, 1.1 mm)
+  sketch sensor_plan on xy(1.05 mm) { sensor = rect(69.5 mm, 123.4 mm, center: [0, y]) }
+  sensor = extrude(sensor_plan, 0.95 mm)
+  sketch panel_plan on xy(1.95 mm) { panel = rect(64.6 mm, 117.43 mm, center: [0, y - 2.7 mm]) }
+  panel = extrude(panel_plan, t - 1.95 mm)
+  // rough: the wide start of the tails, folded once onto the back. Positions scaled from the drawing
+  sketch root_plan on xy(t - 0.05 mm) {
+    root = rect(49.8 mm, 9 mm, center: [1.9 mm, y - 62.2 mm])
+    display_tail = rect(15.5 mm, 32 mm, center: [0, y - 43 mm])
   }
-  flex = extrude(flex_plan, 0.2 mm)
-  sketch display_plan on xy(t) { display_cable = rect(7.8 mm, 12 mm, center: [-28.15 mm, y - 39.1 mm]) }
-  display_cable = extrude(display_plan, 1.5 mm)
-  sketch touch_plan on xy(t) { touch_cable = rect(5.5 mm, 36.8 mm, center: [-12 mm, y - 41.6 mm]) }
-  touch_cable = extrude(touch_plan, 1.4 mm)
+  root = extrude(root_plan, 0.45 mm)
+  sketch touch_plan on xy(t - 0.05 mm) { touch = rect(14 mm, 12 mm, center: [17.1 mm, y - 52.5 mm]) }
+  touch = extrude(touch_plan, 1.55 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

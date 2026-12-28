@@ -9,7 +9,7 @@ part "Back cover" {
   let roof = rim + board.comp_h
   param roof_t = 1.5 mm in 1.2..3 mm "Back thickness"
   let top = roof + roof_t
-  sketch plan on xy(rim) { outline = rect(78.5 mm, 137 mm, corner: 12 mm) }
+  sketch plan on xy(rim) { outline = rect(78.5 mm, 139.7 mm, center: [0, 0.35 mm], corner: 10 mm) }
   base = extrude(plan, board.comp_h + roof_t)
   // A bevel makes the edge look thin, and prints cleanly face down
   back_bevel = chamfer(edges(base.top, base.sides), 3.2 mm)

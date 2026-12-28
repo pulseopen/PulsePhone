@@ -1,0 +1,75 @@
+partdown 3
+part "Back cover" {
+  use board = part("board.part")
+  material "PETG"
+  color "#5b6168"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  let rim = board.z1
+  let roof = rim + board.comp_h
+  param roof_t = 1.5 mm in 1.2..3 mm "Back thickness"
+  let top = roof + roof_t
+  sketch plan on xy(rim) { outline = rect(78.5 mm, 137 mm, corner: 12 mm) }
+  base = extrude(plan, board.comp_h + roof_t)
+  // A bevel makes the edge look thin, and prints cleanly face down
+  back_bevel = chamfer(edges(base.top, base.sides), 3.2 mm)
+  sketch hollow_plan on xy(rim) { hollow = rect(74.5 mm, 133 mm, corner: 10 mm) }
+  hollow = cut(hollow_plan, depth: board.comp_h, from: -(board.comp_h))
+  inner_bevel = chamfer(edges(hollow.start, hollow.walls), 1.8 mm)
+  // Bosses that land on the four board standoffs
+  sketch stud_plan on xy(roof - 0.8 mm) { studs = repeat(circle(d: 6 mm), at: [[-31.25 mm, 60.255 mm], [31.25 mm, 60.255 mm], [31.25 mm, -59.755 mm], [-31.25 mm, -59.755 mm]]) }
+  studs = extrude(stud_plan, 1 mm)
+  // Flat-head screws sit flush in the back
+  cover_screws = hole(base.top, at: [[-31.25 mm, 60.255 mm], [31.25 mm, 60.255 mm], [31.25 mm, -59.755 mm], [-31.25 mm, -59.755 mm]], d: 2.3 mm, countersink_d: 4 mm)
+  // Swappable plates over the camera and the mod port
+  sketch boss_plan on xy(roof - 2.4 mm) { bosses = repeat(circle(d: 5 mm), at: [[13.5 mm, -41.2 mm], [31.5 mm, -41.2 mm], [12 mm, 57.65 mm], [30 mm, 40.35 mm]]) }
+  bosses = extrude(boss_plan, 2.6 mm)
+  sketch recess_plan on base.top { mod_recess = rect(23 mm, 13.5 mm, center: [22.5 mm, -41.2 mm], corner: 2.5 mm)
+    camera_recess = polygon([[9.5 mm, 60.5 mm], [23.42 mm, 60.5 mm], [32.5 mm, 51.42 mm], [32.5 mm, 37.5 mm], [18.58 mm, 37.5 mm], [9.5 mm, 46.58 mm]])
+  }
+  recesses = cut(recess_plan, depth: 0.9 mm)
+  sketch window_plan on base.top { mod_window = rect(12 mm, 11 mm, center: [22.5 mm, -41.2 mm], corner: 2 mm)
+    camera_window = polygon([[15 mm, 58.5 mm], [22.59 mm, 58.5 mm], [30.5 mm, 50.59 mm], [30.5 mm, 43.5 mm], [27 mm, 43.5 mm], [27 mm, 39.5 mm], [19.41 mm, 39.5 mm], [11.5 mm, 47.41 mm], [11.5 mm, 54.5 mm], [15 mm, 54.5 mm]])
+  }
+  windows = cut(window_plan, depth: 2.5 mm)
+  plate_pilots = hole(base.top, at: [[13.5 mm, -41.2 mm], [31.5 mm, -41.2 mm], [12 mm, 57.65 mm], [30 mm, 40.35 mm]], d: 1.6 mm, depth: 3 mm)
+  // Vents over the computer module, drawn as a pulse
+  sketch vent_plan on base.top {
+    v0 = slot(from: [-18.9 mm, 12.6 mm], to: [-18.9 mm, 15.4 mm], width: 1.2 mm)
+    v1 = slot(from: [-16.1 mm, 12.6 mm], to: [-16.1 mm, 15.4 mm], width: 1.2 mm)
+    v2 = slot(from: [-13.3 mm, 11.6 mm], to: [-13.3 mm, 16.4 mm], width: 1.2 mm)
+    v3 = slot(from: [-10.5 mm, 9.6 mm], to: [-10.5 mm, 18.4 mm], width: 1.2 mm)
+    v4 = slot(from: [-7.7 mm, 5.6 mm], to: [-7.7 mm, 22.4 mm], width: 1.2 mm)
+    v5 = slot(from: [-4.9 mm, -0.4 mm], to: [-4.9 mm, 28.4 mm], width: 1.2 mm)
+    v6 = slot(from: [-2.1 mm, 4.6 mm], to: [-2.1 mm, 23.4 mm], width: 1.2 mm)
+    v7 = slot(from: [0.7 mm, 10.1 mm], to: [0.7 mm, 17.9 mm], width: 1.2 mm)
+    v8 = slot(from: [3.5 mm, 7.6 mm], to: [3.5 mm, 20.4 mm], width: 1.2 mm)
+    v9 = slot(from: [6.3 mm, 3.6 mm], to: [6.3 mm, 24.4 mm], width: 1.2 mm)
+    v10 = slot(from: [9.1 mm, 8.6 mm], to: [9.1 mm, 19.4 mm], width: 1.2 mm)
+    v11 = slot(from: [11.9 mm, 11.1 mm], to: [11.9 mm, 16.9 mm], width: 1.2 mm)
+    v12 = slot(from: [14.7 mm, 12.1 mm], to: [14.7 mm, 15.9 mm], width: 1.2 mm)
+    v13 = slot(from: [17.5 mm, 12.6 mm], to: [17.5 mm, 15.4 mm], width: 1.2 mm)
+    v14 = slot(from: [20.3 mm, 12.6 mm], to: [20.3 mm, 15.4 mm], width: 1.2 mm)
+  }
+  vents = cut(vent_plan, depth: 2.5 mm)
+  // Pocket and rim that keep the speaker in place. Foam or thin tape, 1 mm in total, takes up the spare height
+  param speaker_pocket = 0.7 mm in 0..0.7 mm "Speaker pocket depth"
+  sketch rim_plan on xy(roof - 1.5 mm) { rim_wall = rect(13 mm, 17 mm, center: [22.1 mm, -56.45 mm], corner: 1.5 mm) }
+  speaker_rim = extrude(rim_plan, 1.7 mm)
+  sketch pocket_plan on xy(roof + speaker_pocket) { pocket = rect(11.4 mm, 15.4 mm, center: [22.1 mm, -56.45 mm], corner: 1 mm) }
+  pocket = cut(pocket_plan, depth: 1.5 mm + speaker_pocket)
+  // Two notches in the rim let the speaker's wires bend down to the audio board
+  sketch notch_plan on xy(roof) { notches = repeat(rect(3 mm, 1.6 mm), at: [[17.9 mm, -64.7 mm], [26.3 mm, -64.7 mm]]) }
+  notches = cut(notch_plan, depth: 1.5 mm)
+  // Speaker holes
+  sketch sound_plan on base.top { dots = repeat(circle(d: 1.4 mm), at: grid(center: [22.1 mm, -56.45 mm], count: [3, 4], step: [2.8 mm, 2.8 mm])) }
+  sound = cut(sound_plan, depth: 2.5 mm)
+  sketch name_plan on base.top { name = text("pulsephone", height: 4 mm, font: sans, at: [-17.5 mm, -49 mm], align: center) }
+  name = cut(name_plan, depth: 0.3 mm)
+  sketch usb_plan on xz(60 mm) { plug = rect(12.6 mm, 6.8 mm, center: [0.44 mm, rim + 1.63 mm], corner: 3 mm) }
+  usb_opening = cut(usb_plan, depth: 10 mm, from: -10 mm)
+  // Power button, right side
+  sketch button_plan on xy(rim) { slit = rect(4 mm, 10 mm, center: [38.5 mm, 27.255 mm]) }
+  button_opening = cut(button_plan, depth: 3 mm, from: -(3 mm))
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

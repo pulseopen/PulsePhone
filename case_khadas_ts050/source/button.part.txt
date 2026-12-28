@@ -1,0 +1,18 @@
+partdown 3
+part "Power button" {
+  use board = part("board.part")
+  material "PETG"
+  color "#b8764a"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  let rim = board.z1
+  sketch cap_plan on xy(rim + 0.15 mm) { cap = rect(4.05 mm, 9.6 mm, center: [37.975 mm, 27.255 mm], corner: [0.8 mm, 0, 0, 0.8 mm]) }
+  cap = extrude(cap_plan, 2.65 mm)
+  // Keeps the button from falling out
+  sketch flange_plan on xy(rim + 0.15 mm) { flange = rect(1.2 mm, 12 mm, center: [36.45 mm, 27.255 mm]) }
+  flange = extrude(flange_plan, 3.7 mm)
+  // rough: the switch's tip height is taken from its body height
+  sketch nose_plan on xy(rim + 0.15 mm) { nose = rect(1 mm, 3 mm, center: [36.25 mm, 27.255 mm]) }
+  nose = extrude(nose_plan, 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

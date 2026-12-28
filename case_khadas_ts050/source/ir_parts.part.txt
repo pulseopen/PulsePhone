@@ -1,0 +1,13 @@
+partdown 3
+part "Infrared LED and receiver" {
+  use board = part("board.part")
+  material "Epoxy" (density: 1500 kg/m3)
+  color "#2b2230"
+  bought
+  // On the infrared module, whose top is 2.5 above the board
+  sketch led_plan on xy(board.z1 + 2.5 mm) { led = rect(2.3 mm, 2.3 mm, center: [22.505 mm, -37.25 mm]) }
+  led = extrude(led_plan, 2.8 mm)
+  sketch receiver_plan on xy(board.z1 + 2.5 mm) { receiver = rect(6.8 mm, 3 mm, center: [22.505 mm, -43.65 mm]) }
+  receiver = extrude(receiver_plan, 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

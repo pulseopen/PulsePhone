@@ -1,0 +1,61 @@
+partdown 3
+part "Main board (stand-in)" {
+  use battery = part("battery.part")
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f5a3a"
+  bought
+  param swell = 0.7 mm in 0.4..2 mm "Room for the battery to swell"
+  param under = 1.8 mm in 1.6..5 mm "Room under the board"
+  param comp_h = 5.8 mm in 5.5..12 mm "Room above the board"
+  param h5_x = 43.525 mm in 30..50 mm "Wi-Fi screw, from left edge"
+  param h5_y = 101.725 mm in 90..115 mm "Wi-Fi screw, from top edge"
+  let shield_z = battery.bay_z + battery.t + swell
+  param shield_t = 0.6 mm in 0.4..1.5 mm "Battery shield thickness"
+  let z0 = shield_z + shield_t + under
+  let z1 = z0 + 1.65 mm
+  sketch pcb_plan on xy(z0) { outline = polygon([[-31.25 mm, 64.255 mm], [31.25 mm, 64.255 mm], [35.25 mm, 60.255 mm], [35.25 mm, -60.255 mm], [31.25 mm, -64.255 mm], [-31.25 mm, -64.255 mm], [-35.25 mm, -60.255 mm], [-35.25 mm, 60.255 mm]]) }
+  pcb = extrude(pcb_plan, 1.65 mm)
+  corner_holes = hole(pcb.top, at: [[-31.25 mm, 60.255 mm], [31.25 mm, 60.255 mm], [31.25 mm, -59.755 mm], [-31.25 mm, -59.755 mm]], d: 2.2 mm)
+  // rough: computer module, 55 x 30 x 5.13 from a copy of its data sheet
+  sketch som_plan on xy(z1) { som = rect(30 mm, 55 mm, center: [0.72 mm, 13.775 mm]) }
+  som = extrude(som_plan, 5.13 mm)
+  sketch usb_plan on xy(z1) { usb = rect(8.94 mm, 7.3 mm, center: [0.44 mm, -62.015 mm]) }
+  usb = extrude(usb_plan, 3.26 mm)
+  sketch sd_plan on xy(z1) { sd = rect(15.95 mm, 13.85 mm, center: [-26.885 mm, -15.47 mm]) }
+  sd = extrude(sd_plan, 1.8 mm)
+  // TE 2199119-4 socket
+  sketch m2_plan on xy(z1) { socket = rect(7.75 mm, 21.9 mm, center: [-21.38 mm, -37.45 mm]) }
+  m2_socket = extrude(m2_plan, 3.2 mm)
+  // rough: no card is chosen. It sits 1.5 above the board, and its parts reach about 3.9
+  sketch card_plan on xy(z1 + 1.5 mm) { card = rect(h5_x - 16 mm, 22 mm, center: [(h5_x + 16 mm) / 2 - 35.28 mm, 64.275 mm - h5_y]) }
+  wifi_card = extrude(card_plan, 2.4 mm)
+  // Spacer and screw: the most room they may take. The planned ones are smaller
+  sketch wifi_screw_plan on xy(z1) { head = circle(d: 5.5 mm, center: [h5_x - 35.28 mm, 64.275 mm - h5_y]) }
+  wifi_screw = extrude(wifi_screw_plan, 4.1 mm)
+  // rough: the serial plug's height is not checked. Positions match the routed board
+  sketch serial_plan on xy(z1) { serial = rect(4.4 mm, 8 mm, center: [-32.555 mm, 1.35 mm]) }
+  serial_plug = extrude(serial_plan, 4.25 mm)
+  // Battery wires are soldered to two pads
+  sketch battery_pad_plan on xy(z1) { pads = repeat(rect(4 mm, 2.6 mm), at: [[30.545 mm, 20.95 mm], [30.545 mm, 16.55 mm]]) }
+  battery_pads = extrude(battery_pad_plan, 2 mm)
+  // Coils L2, L3 and L4
+  sketch coil_plan on xy(z1) { coils = repeat(rect(4 mm, 4 mm), at: [[-11.155 mm, 57.75 mm], [16.645 mm, -26.55 mm], [26.945 mm, -5.35 mm]]) }
+  coils = extrude(coil_plan, 2 mm)
+  sketch power_plan on xy(z1) { body = rect(2.9 mm, 3.5 mm, center: [33.46 mm, 27.255 mm])
+    tip = rect(0.84 mm, 1.71 mm, center: [35.14 mm, 27.25 mm]) }
+  power_switch = extrude(power_plan, 1.35 mm)
+  sketch boot_plan on xy(z1) { body = rect(2.6 mm, 6.69 mm, center: [-31.75 mm, 12.75 mm])
+    lever = rect(1.82 mm, 1.31 mm, center: [-33.69 mm, 13.5 mm]) }
+  boot_switch = extrude(boot_plan, 1.4 mm)
+  color som "#27477a"
+  color usb "#b9bec4"
+  color sd "#b9bec4"
+  color wifi_card "#35608f"
+  color wifi_screw "#d8b45a"
+  color serial_plug "#e9e9e9"
+  color battery_pads "#d8b45a"
+  color coils "#30343a"
+  color m2_socket "#30343a"
+  color boot_switch "#e9e9e9"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

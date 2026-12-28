@@ -1,0 +1,12 @@
+partdown 3
+part "Blank plate" {
+  use board = part("board.part")
+  material "PETG"
+  color "#5b6168"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy { outline = rect(22.6 mm, 13.1 mm, corner: 2.3 mm) }
+  plate = extrude(plan, 0.9 mm)
+  screws = hole(plate.top, at: [[-9 mm, 0], [9 mm, 0]], d: 2.3 mm, countersink_d: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

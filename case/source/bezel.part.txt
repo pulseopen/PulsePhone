@@ -6,15 +6,19 @@ part "Front frame" {
   color "#24272b"
   made by print(walls: 4, infill: 30)
   or made by print(process: "SLS"), material "PA12"
-  sketch plan on xy {
-    outer = rect(78.5 mm, 137 mm, corner: 12 mm)
-    window = rect(screen.w + 0.6 mm, screen.h + 0.6 mm, center: [0, screen.y], corner: 2.3 mm)
-    ring = outer - window
-  }
+  sketch plan on xy { outer = rect(78.5 mm, 139.7 mm, center: [0, 0.35 mm], corner: 10 mm) }
   // Only this part changes when the screen changes
   ring = extrude(plan, battery.floor_z)
+  // The glass drops in from the front and is taped to a ledge behind its edge
+  sketch window_plan on xy { window = rect(screen.w + 0.6 mm, screen.h + 0.6 mm, center: [0, screen.y], corner: 3 mm) }
+  window = cut(window_plan, depth: 2.3 mm, from: -2.3 mm)
+  sketch back_plan on xy(battery.floor_z) { back = rect(65.8 mm, 118.8 mm, center: [0, screen.y - 2.7 mm], corner: 1 mm) }
+  back = cut(back_plan, depth: battery.floor_z - 1 mm)
+  // Way out for the two tails, hidden behind a 1.2 mm front lip
+  sketch tail_plan on xy(battery.floor_z) { tails = rect(52.2 mm, 8 mm, center: [1.5 mm, -63.5 mm], corner: 1 mm) }
+  tails = cut(tail_plan, depth: battery.floor_z - 1.2 mm)
   // Six M2 x 3 screws come in from the tray
-  pilots = hole(ring.top, at: [[36.2 mm, 42 mm], [36.2 mm, 0], [36.2 mm, -49 mm], [-36.2 mm, 42 mm], [-36.2 mm, 0], [-36.2 mm, -49 mm]], d: 1.6 mm, depth: 2.2 mm)
-  soft_front = fillet(edges(ring.bottom, ring.side(ring.outer)), 1 mm)
+  pilots = hole(ring.top, at: [[36.4 mm, 42 mm], [36.4 mm, 0], [36.4 mm, -49 mm], [-36.4 mm, 42 mm], [-36.4 mm, 0], [-36.4 mm, -49 mm]], d: 1.6 mm, depth: 1.9 mm)
+  soft_front = fillet(edges(ring.bottom, ring.sides), 1 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

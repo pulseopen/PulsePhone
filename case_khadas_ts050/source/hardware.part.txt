@@ -1,0 +1,20 @@
+partdown 3
+part "Standoffs and screws" {
+  use board = part("board.part")
+  material "304 stainless"
+  color "#8d9297"
+  bought
+  let corners = [[-31.25 mm, 60.255 mm], [31.25 mm, 60.255 mm], [31.25 mm, -59.755 mm], [-31.25 mm, -59.755 mm]]
+  let top = board.z1 + board.comp_h + 1.5 mm
+  // M2 x 5 standoffs with a 3 mm stud hold the board, also with the back off
+  sketch body_plan on xy(board.z1) { bodies = repeat(ngon(6, across: 4 mm), at: corners) }
+  bodies = extrude(body_plan, 5 mm)
+  sketch stud_plan on xy(board.z1 - 3 mm) { studs = repeat(circle(d: 2 mm), at: corners) }
+  studs = extrude(stud_plan, 3.5 mm)
+  // M2 x 5 flat-head screws hold the back
+  sketch shank_plan on xy(board.z1 + 4 mm) { shanks = repeat(circle(d: 2 mm), at: corners) }
+  shanks = extrude(shank_plan, board.comp_h - 2.7 mm)
+  sketch head_plan on xy(top - 0.45 mm) { heads = repeat(circle(d: 3 mm), at: corners) }
+  heads = extrude(head_plan, 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

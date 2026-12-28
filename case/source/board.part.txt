@@ -16,8 +16,8 @@ part "Main board (stand-in)" {
   sketch pcb_plan on xy(z0) { outline = polygon([[-31.25 mm, 64.255 mm], [31.25 mm, 64.255 mm], [35.25 mm, 60.255 mm], [35.25 mm, -60.255 mm], [31.25 mm, -64.255 mm], [-31.25 mm, -64.255 mm], [-35.25 mm, -60.255 mm], [-35.25 mm, 60.255 mm]]) }
   pcb = extrude(pcb_plan, 1.65 mm)
   corner_holes = hole(pcb.top, at: [[-31.25 mm, 60.255 mm], [31.25 mm, 60.255 mm], [31.25 mm, -59.755 mm], [-31.25 mm, -59.755 mm]], d: 2.2 mm)
-  // rough: computer module, 55 x 30 x 5.13 from a copy of its data sheet
-  sketch som_plan on xy(z1) { som = rect(30 mm, 55 mm, center: [0.72 mm, 13.775 mm]) }
+  // rough: computer module, 55.18 x 30.11 x 5.13 from its V3 data sheet, page 92
+  sketch som_plan on xy(z1) { som = rect(30.11 mm, 55.18 mm, center: [0.775 mm, 13.42 mm]) }
   som = extrude(som_plan, 5.13 mm)
   sketch usb_plan on xy(z1) { usb = rect(8.94 mm, 7.3 mm, center: [0.44 mm, -62.015 mm]) }
   usb = extrude(usb_plan, 3.26 mm)
