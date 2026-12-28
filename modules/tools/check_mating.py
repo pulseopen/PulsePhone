@@ -7,7 +7,7 @@ def box(f, side):      # pads and drawn body together
     bs = [p.GetBoundingBox() for p in f.Pads()]+[g.GetBoundingBox() for g in f.GraphicalItems() if g.GetLayer() in (pcbnew.F_Fab, pcbnew.B_Fab) and g.GetClass() == "PCB_SHAPE"]
     if not bs: return (9e9, 9e9, -9e9, -9e9)
     return (min(mm(b.GetX()) for b in bs), min(mm(b.GetY()) for b in bs), max(mm(b.GetRight()) for b in bs), max(mm(b.GetBottom()) for b in bs))
-for name, sock in (("ir_mod", "J8"), ("audio", "J5")):
+for name, sock in (("ir_mod", "J8"), ("audio", "J5"), ("camera", "J3")):
     b = pcbnew.LoadBoard(os.path.join(MOD, name, name+".kicad_pcb")); j = b.FindFootprintByReference("J1"); s = main.FindFootprintByReference(sock)
     print(f"\n== {name} on {sock}: plug on the {'underside' if j.IsFlipped() else 'TOP - WRONG'}, socket on the {'top' if not s.IsFlipped() else 'BOTTOM - WRONG'}")
     bad = 0

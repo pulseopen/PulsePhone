@@ -43,10 +43,10 @@ fp("Speaker_SameSky_CMS-15113-078S", "Same Sky (CUI) CMS-15113-078S speaker, spr
 
 # Hirose FH34SRJ, catalog Jun 2025 pages 6, 8, 9. Contact 1 is on the right with the leads at the top;
 # the cable goes in from the bottom. B = first to last contact, E / F = inside / outside of the tabs, A = body.
-for c, A, B, E, F in [(30, 17.0, 14.5, 16.1, 16.9), (10, 7.0, 4.5, 6.1, 6.9)]:
+for c, A, B, E, F in [(30, 17.0, 14.5, 16.1, 16.9), (10, 7.0, 4.5, 6.1, 6.9), (6, 5.0, 2.5, 4.1, 4.9)]:
     a, tw, tx = A/2, (F-E)/2, (E+F)/4
     pads = [(i+1, B/2-0.5*i, -1.25, 0.3, 0.8, SMT) for i in range(c)] + [("MP", s*tx, 1.25, tw, 0.8, SMT) for s in (-1, 1)]
-    fp(f"Hirose_FH34SRJ-{c}S-0.5SH_1x{c}-1MP_P0.50mm_Horizontal", f"Hirose FH34SRJ-{c}S-0.5SH flat cable connector, 0.5 mm pitch, contact 1 right, cable enters at the bottom, Hirose FH34 catalog Jun 2025 pages 6, 8, 9",
+    fp(f"Hirose_FH34SRJ-{c}S-0.5SH_1x{c:02d}-1MP_P0.50mm_Horizontal", f"Hirose FH34SRJ-{c}S-0.5SH flat cable connector, 0.5 mm pitch, contact 1 right, cable enters at the bottom, Hirose FH34 catalog Jun 2025 pages 6, 8, 9",
        pads, [(-a, -1.1, a, 1.8), (-a+0.25, -2.0, a-0.25, -1.1)], (-a-0.25, -2.25, a+0.25, 2.05),
        [(-a-0.11, -1.2, -a-0.11, 0.6), (a+0.11, -1.2, a+0.11, 0.6), (-a+0.9, 1.91, a-0.9, 1.91)], dot(B/2+0.55, -1.9))
 

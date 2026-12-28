@@ -1,14 +1,16 @@
 # PulsePhone plug-in modules
 
-Designed on 2026-12-27. The infrared and audio boards are laid out, checked in KiCad and have order files. The display adapter has a schematic only. Nothing has been built or tested yet.
+Designed on 2026-12-27. The infrared and audio boards are laid out, checked in KiCad and have order files. The display and camera boards are laid out and checked since 2026-12-28, but have no order files until their cables have been test-folded. Nothing has been built or tested yet.
 
 | Folder | Plugs into | What it is |
 |---|---|---|
 | `ir_mod/` | J8 | Infrared remote control, and the template for other mods |
 | `audio/` | J5 | One speaker and its amplifier, no microphone |
-| `display_adapter/` | J4 | Joins the main board to Khadas's TS050 driver board, for desk testing |
+| `display_er/` and `display_plug/` | J4 | The EastRising ER-TFT050-10 touch screen: a driver board, a plug board and a flat cable |
+| `camera/` | J3 | Leopard LI-OV5640-MIPI-AF camera |
+| `display_adapter/` | J4 | Earlier version for Khadas's TS050 screen, schematic only, not used |
 
-Each folder has the KiCad schematic, a PDF of it and a parts list (`*-parts.csv`). The camera module is still in progress, see `camera/`.
+Each folder has the KiCad schematic, a PDF of it and a parts list (`*-parts.csv`).
 
 ## Pins used
 
@@ -104,7 +106,7 @@ Checked with `tools/check_mating.py` against the main board at commit 861f8ab.
 - The audio board has all its parts underneath, clear of the main board's capacitors C2, C3 and C6. C4 is beside C13: their bodies do not overlap, and even stacked they would be about 1.45 mm. The amplifier sits over R4, about 1.25 mm together.
 - Infrared: the middle of the LED is at (158.76, 127.5) and the receiver at (158.76, 133.9) in main board coordinates. The LED is 2.8 mm high and the receiver 3.2 mm, on a board whose top is at 2.5 mm. Both sit inside the plate's window, which must let infrared through.
 
-## Display adapter: what is left
+## Old TS050 display adapter: what was left
 
 Only the schematic and the two cable connector footprints exist. Before the layout:
 
