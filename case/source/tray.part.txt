@@ -1,0 +1,73 @@
+partdown 3
+part "Tray" {
+  use battery = part("battery.part")
+  use board = part("board.part")
+  material "PETG"
+  color "#2f3338"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  let fz = battery.floor_z
+  let bz = battery.bay_z
+  let rim = board.z1
+  sketch floor_plan on xy(fz) { outline = rect(78.5 mm, 137 mm, corner: 12 mm) }
+  base = extrude(floor_plan, rim - fz)
+  sketch hollow_plan on xy(rim) { hollow = rect(74.5 mm, 133 mm, corner: 10 mm) }
+  hollow = cut(hollow_plan, depth: rim - bz)
+  // Clearance for the heads of the front frame screws
+  sketch head_plan on xy(rim) { heads = repeat(circle(d: 4.2 mm), at: [[36.2 mm, 42 mm], [36.2 mm, 0], [36.2 mm, -49 mm], [-36.2 mm, 42 mm], [-36.2 mm, 0], [-36.2 mm, -49 mm]]) }
+  head_room = cut(head_plan, depth: rim - bz)
+  // Battery bay: a full wall all round, so nothing under the board reaches the pack
+  sketch bay_plan on xy(bz) { bay = rect(battery.w + 8.4 mm, battery.l + 10.9 mm, center: [0, battery.bay_y], corner: 3 mm) - rect(battery.w + 2 mm, battery.l + 4.5 mm, center: [0, battery.bay_y], corner: 2 mm) }
+  bay = extrude(bay_plan, board.z0 - bz)
+  // Step that carries the battery shield
+  sketch step_plan on xy(board.z0) { step = rect(battery.w + 5.2 mm, battery.l + 7.7 mm, center: [0, battery.bay_y], corner: 1.5 mm) }
+  shield_step = cut(step_plan, depth: board.z0 - board.shield_z)
+  // Way out for the battery leads, toward the battery pads
+  sketch lead_plan on xy(board.z0) { gap = rect(9 mm, 9 mm, center: [battery.w / 2 + 3.5 mm, battery.bay_y + battery.l / 2 - 9.5 mm]) }
+  lead_gap = cut(lead_plan, depth: board.z0 - bz - 2 mm)
+  // Room for the solder tails near the side connectors and the boot switch's pegs
+  sketch tail_plan on xy(board.z0) {
+    left_tails = rect(3.6 mm, 21 mm, center: [-31.2 mm, 5 mm])
+    right_tails = rect(3.6 mm, 6 mm, center: [31.2 mm, 17 mm])
+  }
+  tail_room = cut(tail_plan, depth: board.under)
+  // Board posts, for M2 heat-set inserts
+  sketch post_plan on xy(bz) { posts = repeat(circle(d: 6.5 mm), at: [[-31.25 mm, 60.255 mm], [31.25 mm, 60.255 mm], [31.25 mm, -59.755 mm], [-31.25 mm, -59.755 mm]]) }
+  posts = extrude(post_plan, board.z0 - bz)
+  // Stops a display board from going in backwards
+  sketch side_key_base_plan on xy(bz) { key = rect(2.5 mm, 4.3 mm, center: [-36.7 mm, -56.35 mm]) }
+  side_key_base = extrude(side_key_base_plan, rim - bz)
+  sketch side_key_plan on xy(rim - 1 mm) { key = rect(1.3 mm, 4.3 mm, center: [-36.1 mm, -56.35 mm]) }
+  side_key = extrude(side_key_plan, 4.9 mm)
+  // Raised end walls. A module turned 180 degrees hits these before its connector meets
+  sketch key_base_plan on xy(bz) {
+    top_key = rect(36 mm, 2.5 mm, center: [1 mm, 66 mm])
+    bottom_key = rect(17 mm, 2.5 mm, center: [18.2 mm, -66 mm])
+  }
+  key_bases = extrude(key_base_plan, rim - bz)
+  sketch key_plan on xy(rim - 1 mm) {
+    top_key = rect(36 mm, 1.55 mm, center: [1 mm, 65.525 mm])
+    bottom_key = rect(17 mm, 1.55 mm, center: [18.2 mm, -65.525 mm])
+  }
+  keys = extrude(key_plan, 4.9 mm)
+  // Side lips that line up the cover
+  sketch lip_right on xz(5 mm) { lip = polygon([[37.5 mm, rim - 4 mm], [35.5 mm, rim - 2 mm], [35.5 mm, rim + 1.5 mm], [37 mm, rim + 1.5 mm], [37 mm, rim], [37.5 mm, rim]]) }
+  sketch lip_left on xz(-36 mm) { lip = polygon([[-37.5 mm, rim - 4 mm], [-35.5 mm, rim - 2 mm], [-35.5 mm, rim + 1.5 mm], [-37 mm, rim + 1.5 mm], [-37 mm, rim], [-37.5 mm, rim]]) }
+  sketch lip_left_low on xz(28 mm) { lip = polygon([[-37.5 mm, rim - 4 mm], [-35.5 mm, rim - 2 mm], [-35.5 mm, rim + 1.5 mm], [-37 mm, rim + 1.5 mm], [-37 mm, rim], [-37.5 mm, rim]]) }
+  lip_a = extrude(lip_right, 39 mm)
+  lip_b = extrude(lip_left, 16 mm)
+  lip_c = extrude(lip_left_low, 16 mm)
+  board_inserts = hole(posts.top, at: [[-31.25 mm, 60.255 mm], [31.25 mm, 60.255 mm], [31.25 mm, -59.755 mm], [-31.25 mm, -59.755 mm]], d: 3.2 mm, depth: 5 mm)
+  // Screws into the front frame
+  frame_screws = hole(base.bottom, at: [[36.2 mm, -42 mm], [36.2 mm, 0 mm], [36.2 mm, 49 mm], [-36.2 mm, -42 mm], [-36.2 mm, 0 mm], [-36.2 mm, 49 mm]], d: 2.2 mm, depth: battery.floor_t)
+  // rough: open behind the screen's flex, two cable tails and driver board. Placed from the maker's 3D model
+  sketch flex_plan on xy(bz) {
+    room = rect(52 mm, 38.2 mm, center: [0, -44.8 mm], corner: 2 mm)
+    side_tail = rect(12 mm, 30 mm, center: [-28 mm, -40.75 mm], corner: 1 mm)
+    opening = room + side_tail
+  }
+  flex_room = cut(flex_plan, depth: battery.floor_t)
+  sketch usb_plan on xz(60 mm) { plug = rect(12.6 mm, 6.8 mm, center: [0.44 mm, rim + 1.63 mm], corner: 3 mm) }
+  usb_opening = cut(usb_plan, depth: 10 mm, from: -10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

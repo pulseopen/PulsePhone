@@ -1,0 +1,14 @@
+partdown 3
+part "Speaker (CMS-15113-078L100)" {
+  use board = part("board.part")
+  material "Speaker" (density: 3000 kg/m3)
+  color "#a9adb2"
+  bought
+  // rough: its place on the audio board is not fixed yet
+  param t = 3 mm in 2..3.2 mm "Speaker thickness"
+  // It rests level on a strip or thin foam this thick
+  param rest = 0.5 mm in 0.2..1 mm "Strip under the speaker"
+  sketch plan on xy(board.z1 + 2.5 mm + rest) { body = rect(11 mm, 15 mm, center: [22.1 mm, -56.45 mm], corner: 1.5 mm) }
+  body = extrude(plan, t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

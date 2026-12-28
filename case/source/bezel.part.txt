@@ -1,0 +1,20 @@
+partdown 3
+part "Front frame" {
+  use screen = part("screen.part")
+  use battery = part("battery.part")
+  material "PETG"
+  color "#24272b"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy {
+    outer = rect(78.5 mm, 137 mm, corner: 12 mm)
+    window = rect(screen.w + 0.6 mm, screen.h + 0.6 mm, center: [0, screen.y], corner: 2.3 mm)
+    ring = outer - window
+  }
+  // Only this part changes when the screen changes
+  ring = extrude(plan, battery.floor_z)
+  // Six M2 x 3 screws come in from the tray
+  pilots = hole(ring.top, at: [[36.2 mm, 42 mm], [36.2 mm, 0], [36.2 mm, -49 mm], [-36.2 mm, 42 mm], [-36.2 mm, 0], [-36.2 mm, -49 mm]], d: 1.6 mm, depth: 2.2 mm)
+  soft_front = fillet(edges(ring.bottom, ring.side(ring.outer)), 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

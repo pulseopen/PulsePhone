@@ -1,0 +1,13 @@
+partdown 3
+part "Audio board space" {
+  use board = part("board.part")
+  material "FR4" (density: 1850 kg/m3)
+  color "#5b3f8c"
+  bought
+  // rough: largest outline that fits. The long side must point the way shown, so a turned module is stopped
+  sketch plan on xy(board.z1 + 1.5 mm) { outline = polygon([[16.12 mm, -48.825 mm], [28.32 mm, -48.825 mm], [28.32 mm, -64.025 mm], [16.12 mm, -64.025 mm]]) }
+  sheet = extrude(plan, 1 mm)
+  sketch plug_plan on xy(board.z1) { plug = rect(9.6 mm, 3.4 mm, center: [20.55 mm, -61.005 mm]) }
+  plug = extrude(plug_plan, 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

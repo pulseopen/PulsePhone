@@ -1,0 +1,12 @@
+partdown 3
+part "Display driver board (guess)" {
+  use screen = part("screen.part")
+  material "FR4" (density: 1850 kg/m3)
+  color "#5b3f8c"
+  bought
+  // rough: our own board, not designed yet. It sits on the back of the screen
+  param t = 3 mm in 1..6 mm "Driver board height with parts"
+  sketch plan on xy(screen.t + 1.6 mm) { board = rect(32 mm, 29 mm, center: [-11.5 mm, -40.5 mm], corner: 2 mm) }
+  board = extrude(plan, t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

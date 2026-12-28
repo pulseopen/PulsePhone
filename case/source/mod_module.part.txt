@@ -1,0 +1,13 @@
+partdown 3
+part "Mod board space" {
+  use board = part("board.part")
+  material "FR4" (density: 1850 kg/m3)
+  color "#5b3f8c"
+  bought
+  // rough: largest outline that fits. The long side must point the way shown, so a turned module is stopped
+  sketch plan on xy(board.z1 + 1.5 mm) { outline = polygon([[13.92 mm, -34.325 mm], [35.32 mm, -34.325 mm], [35.32 mm, -48.125 mm], [13.92 mm, -48.125 mm]]) }
+  sheet = extrude(plan, 1 mm)
+  sketch plug_plan on xy(board.z1) { plug = rect(3.4 mm, 9.6 mm, center: [19.91 mm, -41.655 mm]) }
+  plug = extrude(plug_plan, 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

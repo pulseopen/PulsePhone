@@ -1,0 +1,13 @@
+partdown 3
+part "Camera (LI-OV5640-MIPI-AF)" {
+  use board = part("board.part")
+  material "Camera" (density: 1500 kg/m3)
+  color "#22262b"
+  bought
+  // rough: calculated from the maker's drawing, to be checked with a test fold. Only what stands above the module board is drawn
+  sketch head_plan on xy(board.z1 + 2.5 mm) { head = rect(8.5 mm, 8.5 mm, center: [21.005 mm, 49 mm]) }
+  head = extrude(head_plan, 4.65 mm)
+  sketch cable_plan on xy(board.z1 + 2.5 mm) { cable = rect(14 mm, 11.1 mm, center: [10.045 mm, 49 mm]) }
+  cable = extrude(cable_plan, 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

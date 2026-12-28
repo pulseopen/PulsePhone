@@ -1,0 +1,16 @@
+partdown 3
+part "Battery shield" {
+  use battery = part("battery.part")
+  use board = part("board.part")
+  material "PETG"
+  color "#3d4248"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy(board.shield_z) { sheet = rect(battery.w + 4.8 mm, battery.l + 7.3 mm, center: [0, battery.bay_y], corner: 1.5 mm) }
+  // Keeps screw tips and solder joints off the battery
+  sheet = extrude(plan, board.shield_t)
+  // Pads that the board holds down
+  sketch pad_plan on sheet.top { pads = repeat(circle(d: 5 mm), at: [[battery.w / 2 - 5 mm, battery.bay_y + battery.l / 2 - 2 mm], [5 mm - battery.w / 2, battery.bay_y + battery.l / 2 - 2 mm], [battery.w / 2 - 5 mm, battery.bay_y + 2 mm - battery.l / 2], [5 mm - battery.w / 2, battery.bay_y + 2 mm - battery.l / 2]]) }
+  pads = extrude(pad_plan, board.under - 0.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
