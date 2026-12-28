@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * PulsePhone infrared remote module (modules/ir_mod). Plugs into J8.
+ * Other mods in J8 may use these pins differently: load this only with the
+ * infrared module fitted.
+ *
+ * DRAFT: compiled, never run.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include "imx8mm-pinfunc.h"
+
+&{/} {
+	/* The carrier frequency is set by the program that sends */
+	ir-transmitter {
+		compatible = "pwm-ir-tx";
+		pwms = <&pwm1 0 26316 0>;
+	};
+
+	/* TSOP75338, low while a signal arrives */
+	ir-receiver {
+		compatible = "gpio-ir-receiver";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_ir_rx>;
+		gpios = <&gpio1 5 GPIO_ACTIVE_LOW>;
+	};
+};
+
+&pwm1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_ir_tx>;
+	status = "okay";
+};
+
+&iomuxc {
+	pinctrl_ir_tx: irtxgrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_GPIO1_IO01_PWM1_OUT		0x16	/* A3.64, J8.11 */
+		>;
+	};
+
+	pinctrl_ir_rx: irrxgrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_GPIO1_IO05_GPIO1_IO5		0x1c0	/* A3.62, J8.13 */
+		>;
+	};
+};

@@ -1,0 +1,382 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * PulsePhone main board with a Variscite DART-MX8M-MINI V3 module.
+ *
+ * DRAFT: compiled, never booted. See README.md for what is unverified.
+ *
+ * This file covers what is soldered to the main board, plus the Wi-Fi card
+ * and the amplifier enable line. Screen, camera and infrared are overlays.
+ *
+ * Module pins are written as connector.pin of the main board (A1, A2, A3 are
+ * the module's J1, J2, J3).
+ *
+ * The board net names "I2C3_SCL/SDA" are the chip's I2C2 controller.
+ */
+
+#include "imx8mm-var-dart.dtsi"
+
+/ {
+	model = "PulsePhone main board";
+	compatible = "pulseopen,pulsephone", "variscite,imx8mm-var-dart", "fsl,imx8mm";
+
+	chosen {
+		stdout-path = &uart1;
+	};
+
+	/* U1, on whenever the module's own 3.3V is on. No software control. */
+	reg_3v3: regulator-3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "3V3";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+	};
+
+	/* U6 feeds 100 MHz to both the module and the M.2 slot, always on */
+	pcie0_refclk: pcie0-refclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <100000000>;
+	};
+
+	/* U2, PCM5102A. No control bus, unmuted in hardware. */
+	pcm5102a: audio-codec {
+		compatible = "ti,pcm5102a";
+		#sound-dai-cells = <0>;
+	};
+
+	/* PAM8302A on the audio module, J5.11. High turns it on. */
+	speaker_amp: audio-amplifier {
+		compatible = "simple-audio-amplifier";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_speaker_amp>;
+		enable-gpios = <&gpio3 23 GPIO_ACTIVE_HIGH>;
+		sound-name-prefix = "Speaker Amp";
+	};
+
+	sound {
+		compatible = "simple-audio-card";
+		simple-audio-card,name = "PulsePhone";
+		simple-audio-card,format = "i2s";
+		simple-audio-card,bitclock-master = <&sound_cpu>;
+		simple-audio-card,frame-master = <&sound_cpu>;
+		simple-audio-card,mclk-fs = <256>;
+		simple-audio-card,aux-devs = <&speaker_amp>;
+		simple-audio-card,widgets = "Speaker", "Speaker";
+		/*
+		 * The PCM5102A driver has no audio path of its own, so the
+		 * amplifier hangs directly on the SAI playback stream.
+		 */
+		simple-audio-card,routing =
+			"Speaker Amp INL", "CPU-Playback",
+			"Speaker Amp INR", "CPU-Playback",
+			"Speaker", "Speaker Amp OUTL",
+			"Speaker", "Speaker Amp OUTR";
+
+		sound_cpu: simple-audio-card,cpu {
+			sound-dai = <&sai1>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <&pcm5102a>;
+		};
+	};
+
+	/* Described by the module file but not on this board or module variant */
+	/delete-node/ sound-wm8904;
+	/delete-node/ sound-micfil;
+	/delete-node/ panel-lvds;
+};
+
+/*
+ * Module options that are not fitted: Ethernet PHY ("EC"), audio codec
+ * ("AC"), Wi-Fi/Bluetooth ("WBD"/"WBE") and the LVDS bridge ("LD").
+ */
+&fec1 {
+	status = "disabled";
+};
+
+&reg_eth_phy {
+	status = "disabled";
+};
+
+&wm8904 {
+	status = "disabled";
+};
+
+&reg_audio {
+	status = "disabled";
+};
+
+&sai3 {
+	status = "disabled";
+};
+
+&i2c3 {
+	status = "disabled";
+};
+
+&uart4 {
+	status = "disabled";
+};
+
+&usdhc1 {
+	status = "disabled";
+};
+
+&iw612_pwrseq {
+	status = "disabled";
+};
+
+/delete-node/ &dsi_lvds_bridge;
+
+/* The screen overlay turns these two on */
+&mipi_dsi {
+	status = "disabled";
+	/delete-node/ port@1;
+};
+
+&lcdif {
+	status = "disabled";
+};
+
+/*
+ * First boards: hold the CPU at 1.2 GHz so that peaks stay within what a 3 A
+ * battery can give. Remove these lines once the current has been measured.
+ */
+&a53_opp_table {
+	/delete-node/ opp-1600000000;
+	/delete-node/ opp-1800000000;
+};
+
+/* SW1 pulls ONOFF (A1.20) low */
+&snvs_pwrkey {
+	status = "okay";
+};
+
+/* WDOG_B is not connected, so the watchdog must reset the chip internally */
+&wdog1 {
+	/delete-property/ fsl,ext-reset-output;
+};
+
+/* Console on J2: pin 2 is module TX, pin 3 is module RX, 3.3V */
+&uart1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_uart1>;
+	status = "okay";
+};
+
+/* Serial port of the module port, J8.5 and J8.6 */
+&uart2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_uart2>;
+	status = "okay";
+};
+
+/* Battery gauge here; touch and mods share this bus (J4.21/22, J8.9/10) */
+&i2c2 {
+	clock-frequency = <100000>;
+	pinctrl-names = "default", "gpio";
+	pinctrl-0 = <&pinctrl_i2c2>;
+	pinctrl-1 = <&pinctrl_i2c2_gpio>;
+	scl-gpios = <&gpio5 16 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
+	sda-gpios = <&gpio5 17 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
+	status = "okay";
+
+	/* U8. Its alert pin is not connected, so Linux polls it. */
+	battery-gauge@36 {
+		compatible = "maxim,max17048";
+		reg = <0x36>;
+	};
+};
+
+/* Camera bus, J3.17 and J3.18 */
+&i2c4 {
+	clock-frequency = <100000>;
+	pinctrl-names = "default", "gpio";
+	pinctrl-0 = <&pinctrl_i2c4>;
+	pinctrl-1 = <&pinctrl_i2c4_gpio>;
+	scl-gpios = <&gpio5 20 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
+	sda-gpios = <&gpio5 21 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
+	status = "okay";
+};
+
+/* microSD, J7. Card power is always on, so 1.8V modes can't be left again. */
+&usdhc2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_cd>;
+	cd-gpios = <&gpio2 12 GPIO_ACTIVE_LOW>;
+	bus-width = <4>;
+	vmmc-supply = <&reg_3v3>;
+	no-1-8-v;
+	disable-wp;
+	status = "okay";
+};
+
+/* USB-C, J1. Fixed 5.1k pull-downs and no way to give out 5V: device only. */
+&usbotg1 {
+	dr_mode = "peripheral";
+	disable-over-current;
+	status = "okay";
+};
+
+/* M.2 slot USB, for the card's Bluetooth */
+&usbotg2 {
+	dr_mode = "host";
+	disable-over-current;
+	status = "okay";
+};
+
+/* M.2 slot PCIe. CLKREQ# and PEWAKE# do not reach the module. */
+&pcie_phy {
+	fsl,refclk-pad-mode = <IMX8_PCIE_REFCLK_PAD_INPUT>;
+	/* Variscite's values for their own board, a starting point only */
+	fsl,tx-deemph-gen1 = <0x2d>;
+	fsl,tx-deemph-gen2 = <0xf>;
+	fsl,clkreq-unsupported;
+	clocks = <&pcie0_refclk>;
+	status = "okay";
+};
+
+&pcie0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_pcie0>;
+	reset-gpio = <&gpio4 23 GPIO_ACTIVE_LOW>;
+	clocks = <&clk IMX8MM_CLK_PCIE1_ROOT>, <&pcie0_refclk>,
+		 <&clk IMX8MM_CLK_PCIE1_AUX>;
+	assigned-clocks = <&clk IMX8MM_CLK_PCIE1_AUX>,
+			  <&clk IMX8MM_CLK_PCIE1_CTRL>;
+	assigned-clock-rates = <10000000>, <250000000>;
+	assigned-clock-parents = <&clk IMX8MM_SYS_PLL2_50M>,
+				 <&clk IMX8MM_SYS_PLL2_250M>;
+	vpcie-supply = <&reg_3v3>;
+	status = "okay";
+};
+
+/* The M.2 card's radio-off pins are active low, so hold them high */
+&gpio1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_m2_disable>;
+
+	wifi-enable-hog {
+		gpio-hog;
+		gpios = <13 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "M2_W_DISABLE1#";
+	};
+
+	bluetooth-enable-hog {
+		gpio-hog;
+		gpios = <15 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "M2_W_DISABLE2#";
+	};
+};
+
+/* Sound to U2 */
+&sai1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_sai1>;
+	assigned-clocks = <&clk IMX8MM_CLK_SAI1>;
+	assigned-clock-parents = <&clk IMX8MM_AUDIO_PLL1_OUT>;
+	assigned-clock-rates = <24576000>;
+	clocks = <&clk IMX8MM_CLK_SAI1_IPG>, <&clk IMX8MM_CLK_DUMMY>,
+		 <&clk IMX8MM_CLK_SAI1_ROOT>, <&clk IMX8MM_CLK_DUMMY>,
+		 <&clk IMX8MM_CLK_DUMMY>, <&clk IMX8MM_AUDIO_PLL1_OUT>,
+		 <&clk IMX8MM_AUDIO_PLL2_OUT>;
+	clock-names = "bus", "mclk0", "mclk1", "mclk2", "mclk3", "pll8k", "pll11k";
+	fsl,dataline = <0 0x1 0x1>;
+	fsl,sai-mclk-direction-output;
+	status = "okay";
+};
+
+&iomuxc {
+	pinctrl_uart1: uart1grp {
+		fsl,pins = <
+			MX8MM_IOMUXC_UART1_RXD_UART1_DCE_RX		0x140	/* A2.88 */
+			MX8MM_IOMUXC_UART1_TXD_UART1_DCE_TX		0x140	/* A2.90 */
+		>;
+	};
+
+	pinctrl_uart2: uart2grp {
+		fsl,pins = <
+			MX8MM_IOMUXC_UART2_RXD_UART2_DCE_RX		0x140	/* A2.85 */
+			MX8MM_IOMUXC_UART2_TXD_UART2_DCE_TX		0x140	/* A2.86 */
+		>;
+	};
+
+	pinctrl_i2c2: i2c2grp {
+		fsl,pins = <
+			MX8MM_IOMUXC_I2C2_SCL_I2C2_SCL			0x400001c3	/* A2.32 */
+			MX8MM_IOMUXC_I2C2_SDA_I2C2_SDA			0x400001c3	/* A2.30 */
+		>;
+	};
+
+	pinctrl_i2c2_gpio: i2c2gpiogrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_I2C2_SCL_GPIO5_IO16		0x1c3
+			MX8MM_IOMUXC_I2C2_SDA_GPIO5_IO17		0x1c3
+		>;
+	};
+
+	pinctrl_i2c4: i2c4grp {
+		fsl,pins = <
+			MX8MM_IOMUXC_I2C4_SCL_I2C4_SCL			0x400001c3	/* A1.17 */
+			MX8MM_IOMUXC_I2C4_SDA_I2C4_SDA			0x400001c3	/* A1.19 */
+		>;
+	};
+
+	pinctrl_i2c4_gpio: i2c4gpiogrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_I2C4_SCL_GPIO5_IO20		0x1c3
+			MX8MM_IOMUXC_I2C4_SDA_GPIO5_IO21		0x1c3
+		>;
+	};
+
+	pinctrl_usdhc2: usdhc2grp {
+		fsl,pins = <
+			MX8MM_IOMUXC_SD2_CLK_USDHC2_CLK			0x190	/* A1.82 */
+			MX8MM_IOMUXC_SD2_CMD_USDHC2_CMD			0x1d0	/* A1.88 */
+			MX8MM_IOMUXC_SD2_DATA0_USDHC2_DATA0		0x1d0	/* A1.86 */
+			MX8MM_IOMUXC_SD2_DATA1_USDHC2_DATA1		0x1d0	/* A1.80 */
+			MX8MM_IOMUXC_SD2_DATA2_USDHC2_DATA2		0x1d0	/* A1.78 */
+			MX8MM_IOMUXC_SD2_DATA3_USDHC2_DATA3		0x1d0	/* A1.84 */
+			/* Inside the module, picks the card pins' voltage. Stays at 3.3V. */
+			MX8MM_IOMUXC_GPIO1_IO04_USDHC2_VSELECT		0x1d0
+		>;
+	};
+
+	pinctrl_usdhc2_cd: usdhc2cdgrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_SD2_CD_B_GPIO2_IO12		0x1c4	/* A1.74 */
+		>;
+	};
+
+	pinctrl_pcie0: pcie0grp {
+		fsl,pins = <
+			MX8MM_IOMUXC_SAI2_RXD0_GPIO4_IO23		0x16	/* A2.58, PERST# */
+		>;
+	};
+
+	pinctrl_m2_disable: m2disablegrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_GPIO1_IO13_GPIO1_IO13		0x16	/* A3.40, J9.56 */
+			MX8MM_IOMUXC_GPIO1_IO15_GPIO1_IO15		0x16	/* A3.38, J9.54 */
+		>;
+	};
+
+	pinctrl_sai1: sai1grp {
+		fsl,pins = <
+			MX8MM_IOMUXC_SAI1_MCLK_SAI1_MCLK		0xd6	/* A2.82 */
+			MX8MM_IOMUXC_SAI1_TXC_SAI1_TX_BCLK		0xd6	/* A2.72 */
+			MX8MM_IOMUXC_SAI1_TXFS_SAI1_TX_SYNC		0xd6	/* A2.64 */
+			MX8MM_IOMUXC_SAI1_TXD0_SAI1_TX_DATA0		0xd6	/* A2.70 */
+		>;
+	};
+
+	pinctrl_speaker_amp: speakerampgrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_SAI5_RXD2_GPIO3_IO23		0x16	/* A2.38 */
+		>;
+	};
+};

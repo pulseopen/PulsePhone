@@ -1,0 +1,104 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * PulsePhone camera module (modules/camera): Leopard LI-OV5640-MIPI-AF,
+ * two lanes. Plugs into J3. Fixed focus only.
+ *
+ * DRAFT: compiled, never run. Uses NXP's camera driver from the vendor
+ * kernel ("ovti,ov5640_mipi"), not the mainline one.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/imx8mm-clock.h>
+#include <dt-bindings/gpio/gpio.h>
+#include "imx8mm-pinfunc.h"
+
+&{/} {
+	/*
+	 * CAM_GPIO high starts the camera board, which then does the whole
+	 * power, clock and reset order itself: three stages of up to 28 ms,
+	 * then 20 ms before the first I2C access.
+	 */
+	reg_camera: regulator-camera {
+		compatible = "regulator-fixed";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_camera>;
+		regulator-name = "CAMERA";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		gpio = <&gpio1 0 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		startup-delay-us = <150000>;
+		off-on-delay-us = <500000>;
+	};
+};
+
+&i2c4 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	camera@3c {
+		compatible = "ovti,ov5640_mipi";
+		reg = <0x3c>;
+		DOVDD-supply = <&reg_camera>;
+		/*
+		 * The camera board has its own 24 MHz oscillator. The driver
+		 * insists on a clock, and CLKO1 is not routed to any pin.
+		 */
+		clocks = <&clk IMX8MM_CLK_CLKO1>;
+		clock-names = "csi_mclk";
+		mclk = <24000000>;
+		mclk_source = <0>;
+		csi_id = <0>;
+
+		port {
+			camera_out: endpoint {
+				remote-endpoint = <&csi_from_camera>;
+			};
+		};
+	};
+};
+
+&mipi_csi_1 {
+	status = "okay";
+
+	port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		/* Settle times are Variscite's for the same sensor */
+		csi_from_camera: endpoint@1 {
+			reg = <1>;
+			remote-endpoint = <&camera_out>;
+			data-lanes = <2>;
+			csis-hs-settle = <13>;
+			csis-clk-settle = <2>;
+			csis-wclk;
+		};
+
+		csi_to_bridge: endpoint@2 {
+			reg = <2>;
+			remote-endpoint = <&bridge_from_csi>;
+		};
+	};
+};
+
+&csi1_bridge {
+	fsl,mipi-mode;
+	status = "okay";
+
+	port {
+		bridge_from_csi: endpoint {
+			remote-endpoint = <&csi_to_bridge>;
+		};
+	};
+};
+
+&iomuxc {
+	pinctrl_camera: cameragrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_GPIO1_IO00_GPIO1_IO0		0x16	/* A1.1, J3.20 */
+		>;
+	};
+};

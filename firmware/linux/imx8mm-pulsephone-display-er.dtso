@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * PulsePhone display module (modules/display_er): EastRising ER-TFT050-10,
+ * 720x1280, ILI9881C, with GT911 touch. Plugs into J4.
+ *
+ * Only for a compute module WITHOUT the "LD" option.
+ *
+ * DRAFT: compiled, never run. The kernel does not know this panel yet, so
+ * the screen stays dark until panel-ilitek-ili9881c.c has an entry for it.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+#include "imx8mm-pinfunc.h"
+
+&{/} {
+	/* U1 on the display board, for panel and touch. No software control. */
+	reg_panel_3v0: regulator-panel-3v0 {
+		compatible = "regulator-fixed";
+		regulator-name = "PANEL_3V0";
+		regulator-min-microvolt = <3000000>;
+		regulator-max-microvolt = <3000000>;
+		regulator-always-on;
+	};
+
+	/*
+	 * TPS61160 at 20 kHz. Full duty is about 30 mA. The default is 60 %
+	 * to spare the battery; the driver has no hard limit below 100 %.
+	 */
+	backlight: backlight {
+		compatible = "pwm-backlight";
+		pwms = <&pwm2 0 50000 0>;
+		brightness-levels = <0 100>;
+		num-interpolated-steps = <100>;
+		default-brightness-level = <60>;
+		power-supply = <&reg_panel_3v0>;
+	};
+};
+
+&pwm2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_pwm2_backlight>;
+	status = "okay";
+};
+
+&lcdif {
+	status = "okay";
+};
+
+&mipi_dsi {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	panel@0 {
+		compatible = "eastrising,er-tft050-10";
+		reg = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_panel>;
+		power-supply = <&reg_panel_3v0>;
+		reset-gpios = <&gpio5 3 GPIO_ACTIVE_LOW>;
+		backlight = <&backlight>;
+	};
+};
+
+&i2c2 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	/*
+	 * The driver holds INT low during reset, which selects 0x5d.
+	 * It treats the reset line as "high = running", hence ACTIVE_HIGH.
+	 */
+	touchscreen@5d {
+		compatible = "goodix,gt911";
+		reg = <0x5d>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_touch>;
+		interrupt-parent = <&gpio4>;
+		interrupts = <26 IRQ_TYPE_EDGE_FALLING>;
+		irq-gpios = <&gpio4 26 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&gpio3 22 GPIO_ACTIVE_HIGH>;
+		AVDD28-supply = <&reg_panel_3v0>;
+		VDDIO-supply = <&reg_panel_3v0>;
+		touchscreen-size-x = <720>;
+		touchscreen-size-y = <1280>;
+	};
+};
+
+&iomuxc {
+	pinctrl_pwm2_backlight: pwm2backlightgrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_SPDIF_RX_PWM2_OUT			0x16	/* A3.28, J4.27 */
+		>;
+	};
+
+	pinctrl_panel: panelgrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_SPDIF_TX_GPIO5_IO3			0x16	/* A3.36, J4.28 */
+		>;
+	};
+
+	pinctrl_touch: touchgrp {
+		fsl,pins = <
+			MX8MM_IOMUXC_SAI5_RXD1_GPIO3_IO22		0x16	/* A2.42, J4.29 */
+			MX8MM_IOMUXC_SAI2_TXD0_GPIO4_IO26		0x96	/* A2.60, J4.30 */
+		>;
+	};
+};
