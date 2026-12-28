@@ -8,7 +8,7 @@ PulsePhone is an open-source modular phone that you can repair and upgrade. It r
 |---|---|
 | ![Main board, top](main_board/render_top.png) | ![Main board, bottom](main_board/render_bottom.png) |
 
-![Case](case/case_overview.png)
+![Exploded view of the whole phone](assets/exploded.png)
 
 ## Where it's at
 
