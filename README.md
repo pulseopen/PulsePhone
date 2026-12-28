@@ -18,7 +18,7 @@ PulsePhone runs on the Variscite **DART-MX8M-MINI** system-on-module. Every subs
 
 | Part | Where | State |
 |---|---|---|
-| Main board | [main_board/](main_board/) | Routed, last fix being finalised. Order files to follow |
+| Main board | [main_board/](main_board/) | Routed, with PCBWay order files |
 | Infrared module | [modules/ir_mod/](modules/ir_mod/) | Laid out, with order files |
 | Audio module | [modules/audio/](modules/audio/) | Laid out, with order files |
 | Display adapter | [modules/display_adapter/](modules/display_adapter/) | Schematic only, waiting on screen measurements |
@@ -30,7 +30,7 @@ PulsePhone runs on the Variscite **DART-MX8M-MINI** system-on-module. Every subs
 ## Repository layout
 
 ```
-main_board/    schematic, board, order files, parts list, review and simulation
+main_board/    schematic, board, order files, checks and simulation
 modules/       plug-in modules and their order files
 display/       earlier display module
 case/          3D model and print files
@@ -43,7 +43,7 @@ MBI-LITE.md    module connector specification
 ## How to build
 
 1. Open the projects in **KiCad 10**. The main board is `main_board/pulsephone_main_board.kicad_pro`.
-2. Do not order the main board yet. See [main_board/README.md](main_board/README.md).
+2. Order the main board with [main_board/ORDER.md](main_board/ORDER.md).
 3. Order the infrared and audio boards with [modules/README.md](modules/README.md).
 4. Read [case/README.md](case/README.md) before printing. The screen cables should be measured first.
 

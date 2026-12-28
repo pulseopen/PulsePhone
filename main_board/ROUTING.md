@@ -2,7 +2,6 @@
 
 Open `pulsephone_main_board.kicad_pro` in this folder.
 
-**Do not order it yet.** The simulations (impedance, power drop, heat) and the final label work come first.
 
 ## Rule check (KiCad)
 
