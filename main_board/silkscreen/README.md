@@ -6,7 +6,7 @@
 "C:/Program Files/KiCad/10.0/bin/python.exe" silkscreen.py IN.kicad_pcb OUT.kicad_pcb
 ```
 
-- What is printed and where is in `design.py`. `preview.png` shows both sides.
+- What is printed and where is in `design.py`.
 - The script stops nothing by itself: read the `PROBLEM` and `note` lines it prints, then run KiCad's rule check.
 - Text is at least 0.8 mm high with 0.15 mm lines, [PCBWay's published minimum](https://www.pcbway.com/capabilities.html).
 - Dashed outlines are the largest module shapes from `case/modules`. Update `MODULES` if those change.
