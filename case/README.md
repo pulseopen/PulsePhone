@@ -2,7 +2,7 @@
 
 Fits the EastRising ER-TFT050-10 5 inch touch screen. The older version for the Khadas TS050 is in `case_khadas_ts050/`.
 
-**Do not print the full set yet.** Print the front frame first and try it with a real screen: how tightly the screen's tails can fold is an estimate.
+Don't print the whole set yet. Print the front frame first and try it with a real screen, because I don't know how tightly the screen's tails will fold.
 
 Size: 78.5 x 139.7 x 22.1 mm. Board data: `main_board/`.
 
@@ -42,7 +42,7 @@ The part positions match the routed main board: module connectors, USB, serial, 
 - The infrared openings are open to dust. A film that lets infrared through can be glued behind them.
 - The infrared and audio boards were checked from `modules/`.
 
-## Guesses to replace
+## Still guessed
 
 | What | Now | Where |
 |---|---|---|
@@ -63,11 +63,11 @@ The part positions match the routed main board: module connectors, USB, serial, 
 
 ### How the screen is held
 
-- **Front frame:** the glass drops in from the front and is taped to a ledge behind its edge (0.3 mm of tape, on the touch sensor's rim). There is 0.3 mm between the glass and the frame all round.
-- **Tails:** both leave the bottom end and fold onto the back of the screen. A slot 52 mm wide, hidden behind a 1.2 mm front lip, leaves about 1.6 mm past the glass for the fold.
-- **Display driver board:** lies on the tray's floor, over an opening for the tails. Low ribs place it on all sides. Hold it down with thin double-sided tape on the wide strip of floor at its left.
-- **Tails:** they fold up behind the screen, turn over the top edge of the driver board through a 2.5 mm slot, and plug in from above. Fit them before the main board.
-- **Flat cable:** from the driver board round the bottom edge of the main board to the plug board. It has about 1 mm to the main board and 1 mm to the case wall. Its right edge passes about 0.25 mm beside the display tail's connector, so keep it straight.
+- Front frame: the glass drops in from the front and is taped to a ledge behind its edge (0.3 mm of tape, on the touch sensor's rim). There is 0.3 mm between the glass and the frame all round.
+- Tails: both leave the bottom end and fold onto the back of the screen. A slot 52 mm wide, hidden behind a 1.2 mm front lip, leaves about 1.6 mm past the glass for the fold.
+- Display driver board: lies on the tray's floor, over an opening for the tails. Low ribs place it on all sides. Hold it down with thin double-sided tape on the wide strip of floor at its left.
+- Tails: they fold up behind the screen, turn over the top edge of the driver board through a 2.5 mm slot, and plug in from above. Fit them before the main board.
+- Flat cable: from the driver board round the bottom edge of the main board to the plug board. It has about 1 mm to the main board and 1 mm to the case wall. Its right edge passes about 0.25 mm beside the display tail's connector, so keep it straight.
 
 ### The screen, from page 7 of its data sheet
 
@@ -125,7 +125,7 @@ The standoffs' studs reach only about 1.35 mm into the inserts, because the boar
 
 Screen 3.74 plus 0.5 behind it, battery 4.6 plus 0.7 to swell, board 1.65 plus 1.8 below it, and 5.8 above it for the computer module (5.13). The rest is plastic and tape.
 
-## Checked on the model only
+## Only checked in the model
 
 - No overlaps between parts.
 - Each turned module is blocked.

@@ -19,13 +19,13 @@ Nothing has been built. KiCad's electrical and layout checks are clean, and `mod
 
 Seen from the back. Both tails fold up behind the screen, pass between the screen and the driver board, turn round the top edge of the driver board and come down into J2 and J3, which open upward. Pin 1 of both tails stays on the right, so pad n of J2 is screen pin 31-n, and pad n of J3 is touch pin 7-n. The schematic has this built in.
 
-Slack is calculated as about 2 mm on the display tail and 1.5 mm on the touch tail. **Try the fold with a real screen before ordering this board.** Moving J2 or J3 is easy, but only before it is made.
+Slack is calculated as about 2 mm on the display tail and 1.5 mm on the touch tail. Try the fold with a real screen before ordering this board. Moving J2 or J3 is easy, but only before it is made.
 
-## Settled from the makers' documents
+## From the data sheets
 
-- **Power order:** the screen has only VDD and IODD, which is the ILI9881C's power mode 3. Its data sheet, page 282, lets the two rise in either order, each in 200 us or more. U1 feeds both and takes about 300 us (TPS7A20 data sheet, figure 5-79). Reset must stay low for 5 ms after that, and the first command waits 10 ms after reset (120 ms before sleep out, page 307).
-- **Contact sides:** screen data sheet, page 7. The display tail has its contacts on the back and its stiffener on the front. The touch tail is the other way round.
-- **Touch controller:** the seller's page names a GT911, which uses 0x5D or 0x14. The bus already has 0x36, 0x38 and 0x3E.
+- Power order: the screen has only VDD and IODD, which is the ILI9881C's power mode 3. Its data sheet, page 282, lets the two rise in either order, each in 200 us or more. U1 feeds both and takes about 300 us (TPS7A20 data sheet, figure 5-79). Reset must stay low for 5 ms after that, and the first command waits 10 ms after reset (120 ms before sleep out, page 307).
+- Contact sides: screen data sheet, page 7. The display tail has its contacts on the back and its stiffener on the front. The touch tail is the other way round.
+- Touch controller: the seller's page names a GT911, which uses 0x5D or 0x14. The bus already has 0x36, 0x38 and 0x3E.
 
 ## Still to measure on real parts
 

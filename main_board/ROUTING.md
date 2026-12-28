@@ -26,19 +26,19 @@ Open `pulsephone_main_board.kicad_pro` in this folder.
 
 The two tracks of each pair match in length to within 0.15 mm, except CSI_0 (camera), which is 2.2 mm off. There was no room to correct it.
 
-## Changes from the placement you approved
+## Changes from the first placement
 
-- **Wi-Fi socket J9** is now TE 2199119-4 at (114.75, 127.70). It holds the card 1.5 mm above the board. The old slot in the board is gone.
-- **Wi-Fi screw H5** is a soldered 1.5 mm spacer, Wurth 9774015243R, at (144.50, 127.70).
-- **Battery BT1** is two solder pads at (166.8, 71.5), marked BAT+ and BAT-. There is no protection against connecting it backwards.
-- **Serial connector J2** is a small JST SH 5-pin at (103.75, 88.9).
-- **5V converter U3** runs straight from the battery (BAT_POS), together with L2, R1, C8, C19, C20, C30 and C58. R5 now goes to NVCC_3V3, with new R42 (270k), so that 5V should turn off with the phone.
-- **Battery gauge**: new U8 (MAX17048G+T10) at (159.7, 69.9) with C73.
-- **New R41** (100k) keeps the audio amplifier off until software turns it on.
-- **F1 to F3** are MF-PSMF020X-2. **L2** should be Wurth 74405042010.
-- **U1, U4 and U5** heat holes were enlarged from 0.2 mm to 0.3 mm, to stay in the cheapest price class.
-- **Moved:** C9, C10, C11, C16, C22, C24, C26, C27, C29, C32 to C37, C48, C50, C51, C64, C65, L2, L3, R30 to R34, R39.
-- **Not moved:** J1, J3, J4, J5, J7, J8, SW1, SW2 and the computer module.
+- Wi-Fi socket J9 is now TE 2199119-4 at (114.75, 127.70). It holds the card 1.5 mm above the board. The old slot in the board is gone.
+- Wi-Fi screw H5 is a soldered 1.5 mm spacer, Wurth 9774015243R, at (144.50, 127.70).
+- Battery BT1 is two solder pads at (166.8, 71.5), marked BAT+ and BAT-. There is no protection against connecting it backwards.
+- Serial connector J2 is a small JST SH 5-pin at (103.75, 88.9).
+- 5V converter U3 runs straight from the battery (BAT_POS), together with L2, R1, C8, C19, C20, C30 and C58. R5 now goes to NVCC_3V3, with new R42 (270k), so that 5V should turn off with the phone.
+- Battery gauge: new U8 (MAX17048G+T10) at (159.7, 69.9) with C73.
+- New R41 (100k) keeps the audio amplifier off until software turns it on.
+- F1 to F3 are MF-PSMF020X-2. L2 should be Wurth 74405042010.
+- U1, U4 and U5 heat holes were enlarged from 0.2 mm to 0.3 mm, to stay in the cheapest price class.
+- Moved: C9, C10, C11, C16, C22, C24, C26, C27, C29, C32 to C37, C48, C50, C51, C64, C65, L2, L3, R30 to R34, R39.
+- Not moved: J1, J3, J4, J5, J7, J8, SW1, SW2 and the computer module.
 - All old tracks were replaced.
 
 ## Added module pins

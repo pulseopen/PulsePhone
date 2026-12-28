@@ -1,6 +1,6 @@
-# J3 camera search · both rounds · 2026-12-27
+# Cheaper camera options
 
-**Nothing passes yet.** Try measuring Odseven first. Keep the [$60 Leopard study](PROPOSAL.md) pending fit checks. Public single prices exclude shipping.
+Searched on 2026-12-27. None has passed yet. The Odseven is the one to measure first. Keep the [$60 Leopard study](PROPOSAL.md) pending fit checks. Public single prices exclude shipping.
 
 | Possible, measure first | Price and availability | Image and trade-off | Approx. assembly, mm | Move boss? |
 |---|---|---|---|---|
@@ -20,17 +20,17 @@ Both sellers specify direct Pi Zero connection. Use the [official 22-pin host nu
 | 3.3 V / IO0 | 22 / 17 | 22 / 17 | 14 / 20 |
 | Ground | 1,4,7,10,13,16,19 | same | 3,4,7,8,11,12,15 |
 
-100 Ω differential. Leave 11/12/14/15 and IO1 (18) open pending confirmation. **Direct 3.3 V I²C at the Pi interface** with existing 4.7 kΩ pulls. Expect OV5647 at 0x36 on dedicated I²C4, separate from gauge. Verify ID, parallel pull-ups, IO0 enable polarity, onboard regulators and clock, and peak ≤300 mA on J3.14. Neither seller supplies a verified circuit here.
+100 Ω differential. Leave 11/12/14/15 and IO1 (18) open pending confirmation. Direct 3.3 V I²C at the Pi interface with existing 4.7 kΩ pulls. Expect OV5647 at 0x36 on dedicated I²C4, separate from gauge. Verify ID, parallel pull-ups, IO0 enable polarity, onboard regulators and clock, and peak ≤300 mA on J3.14. Neither seller supplies a verified circuit here.
 
 ## Fit trial for either tail
 
-[Case coordinates](../../.scratch/ref/case-modules-README.md) in mm. J3 (137.80,31.29), lens (157.26,41.25). Keep the 9.2 square cutout and insulated seat at z=1.65. **Head height unverified for both**, maximum 7.30 − 1.65 = **5.65** including tolerances. Check head width separately from the wider tail.
+[Case coordinates](../../.scratch/ref/case-modules-README.md) in mm. J3 (137.80,31.29), lens (157.26,41.25). Keep the 9.2 square cutout and insulated seat at z=1.65. Head height unverified for both, maximum 7.30 − 1.65 = 5.65 including tolerances. Check head width separately from the wider tail.
 
-Try [Hirose FH34SRJ-22S-0.5SH(50)](https://www.hirose.com/en/product/p/CL0580-1254-3-50), 22 × 0.5 pitch, dual contact, 0.30 end, 13 × 3.8 × 1 high. Top centre (149.90,40.00), mouth left, body x148–151.8, y33.5–46.5. **Move Ø5 boss (148.26,41.25)** clear of socket and loop. Its 0.90 clearance fails even the socket.
+Try [Hirose FH34SRJ-22S-0.5SH(50)](https://www.hirose.com/en/product/p/CL0580-1254-3-50), 22 × 0.5 pitch, dual contact, 0.30 end, 13 × 3.8 × 1 high. Top centre (149.90,40.00), mouth left, body x148–151.8, y33.5–46.5. Move Ø5 boss (148.26,41.25) clear of socket and loop. Its 0.90 clearance fails even the socket.
 
 Assume 8.6 head like [Adafruit 3508](https://www.adafruit.com/product/3508), hence 60 − 8.6 = 51.4 tail from x152.96. To an assumed seated tip x149.90 leaves 48.34 excess. Trial accordion along x at y40, descending from z5.4 through 4.6 and 3.8 to 3.0. Turn 180° at tangent x137.5, 147.4, 137.5, radius 0.4. Runs 15.46 + 9.90 + 9.90 + 12.40 plus 3π × 0.4 = 51.43. Left extreme 137.1 clears 136.47. Free height 5.8 − 2.5 = 3.3, less local slope and plate.
 
-**Length estimate only.** Exit must rise over the socket and shift 1.25 in y. Extra path, insertion depth, plate relief, bend limit and populated flex sections are unknown. Only 0.8 layer spacing. Reject if components or stiffeners occupy turns or stack too high.
+Length estimate only. Exit must rise over the socket and shift 1.25 in y. Extra path, insertion depth, plate relief, bend limit and populated flex sections are unknown. Only 0.8 layer spacing. Reject if components or stiffeners occupy turns or stack too high.
 
 ## Linux and rejects
 

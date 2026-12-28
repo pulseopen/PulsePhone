@@ -1,16 +1,16 @@
-# Main board, final version for ordering
+# Main board changes
 
-This is the only current version. Start with `ORDER.md` to order it. The files in `order_files/` were made from the board here.
+To order, start with `ORDER.md`. The files in `order_files/` were made from the board here.
 
 ## Changed since the first order files
 
-- **USB-C holes:** two ground vias were too close to the mounting slots of J1. The one at (140.63, 148.72) cut into its slot by 0.06 mm, and the one at (132.93, 149.22) was only 0.098 mm away. Both are gone. J1's ground pins now connect straight to its plated mounting legs, and one new ground via sits at (140.30, 150.17).
-- **R43:** new 4.7k resistor from A2.1 (JTAG_TCK) to ground, at (118.0, 84.75). Variscite asks for it.
-- **Ground pins:** A1.52, 55, 58, 61, 64, 67 and 70 now connect to ground. Pins 55, 61 and 67 are ground only on modules **without "WBE"**. Never plug in a module with "WBE".
-- **C59 and R27** are not fitted. Fit both only for a module **without "EC"**, never with "EC".
-- **U2** solder mask openings are at pad size (this was already in the first order files).
-- **J7:** two ground shell pads trimmed at the board edge, from 0.19 to 0.30 mm away.
-- **H5:** the copper ring and solder paste now stay 0.2 mm clear of the unplated screw hole. Before, the copper touched it.
+- USB-C holes: two ground vias were too close to the mounting slots of J1. The one at (140.63, 148.72) cut into its slot by 0.06 mm, and the one at (132.93, 149.22) was only 0.098 mm away. Both are gone. J1's ground pins now connect straight to its plated mounting legs, and one new ground via sits at (140.30, 150.17).
+- R43: new 4.7k resistor from A2.1 (JTAG_TCK) to ground, at (118.0, 84.75). Variscite asks for it.
+- Ground pins: A1.52, 55, 58, 61, 64, 67 and 70 now connect to ground. Pins 55, 61 and 67 are ground only on modules without "WBE". Never plug in a module with "WBE".
+- C59 and R27 are not fitted. Fit both only for a module without "EC", never with "EC".
+- U2 solder mask openings are at pad size (this was already in the first order files).
+- J7: two ground shell pads trimmed at the board edge, from 0.19 to 0.30 mm away.
+- H5: the copper ring and solder paste now stay 0.2 mm clear of the unplated screw hole. Before, the copper touched it.
 - The NVCC_SD2 track was moved slightly to make room beside A2. The PCIe tracks did not move. No existing part moved, only the R19 label.
 
 ## Checks
@@ -23,7 +23,7 @@ This is the only current version. Start with `ORDER.md` to order it. The files i
 
 ## The 17 errors KiCad still shows
 
-None needs a fix.
+These are all expected.
 
 | Errors | Where | Why it is fine |
 |---|---|---|
@@ -34,4 +34,4 @@ None needs a fix.
 
 Both "no parts" areas were drawn on this board. No USB-C, antenna or microSD keep-out is broken.
 
-**Why KiCad missed the two vias:** its hole-to-hole rule was on, set to 0.25 mm, with nothing excluded. It only compares round holes, and J1's legs are slots. In a test with the rule at 0.45 mm it reported 103 round pairs but still not these two. Run `checks/holes.py` as well after any change.
+Why KiCad missed the two vias: its hole-to-hole rule was on, set to 0.25 mm, with nothing excluded. It only compares round holes, and J1's legs are slots. In a test with the rule at 0.45 mm it reported 103 round pairs but still not these two. Run `checks/holes.py` as well after any change.

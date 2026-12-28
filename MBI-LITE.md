@@ -1,8 +1,8 @@
-# MBI-Lite Specification — Modular Board Interconnect
+# MBI-Lite connector spec
 
 MBI-Lite is the connector standard for PulsePhone's general-purpose DF-40 modules. Two blocks: Power and a flexible Custom block. Display and Camera have their own dedicated pinouts.
 
-> **Dev Note:** DF-40 connectors are 34-pin instead of 30-pin — better mechanical stability, and honestly, 30-pin options were just hard to find.
+> Note: DF-40 connectors are 34-pin instead of 30-pin — better mechanical stability, and honestly, 30-pin options were just hard to find.
 
 ---
 
@@ -17,21 +17,21 @@ MBI-Lite is the connector standard for PulsePhone's general-purpose DF-40 module
 | 3   | BAT  | Raw battery voltage (3.7–4.2V) |
 | 4   | GND  | Ground reference               |
 
-Don't back-feed any rail. BAT is raw battery voltage — treat it accordingly.
+Don't back-feed any rail. BAT is raw battery voltage, so be careful with it.
 
 ---
 
 ### Custom Block (Pins 5–22)
 
-18 pins, fully open. Assign them however your module needs — GPIO, UART, SPI, I²S, USB, ADC, PWM, whatever fits. No mandated mapping.
+18 pins, fully open. Use them however your module needs: GPIO, UART, SPI, I²S, USB, ADC, PWM, whatever fits. No mandated mapping.
 
 Constraints:
-- All pins operate at **3.3V (or lower) logic**
-- All pins default to **high-impedance** until configured
+- All pins operate at 3.3V (or lower) logic
+- All pins default to high-impedance until configured
 - Any differential pair must be routed with impedance control, Include GND pins between EVERY pair of differentials.
 - Anything externally accessible needs handheld-grade ESD protection
 
-**Documentation is required.** For every pin you use, you must provide a clear description of its assignment, the reasoning behind it, any relevant electrical characteristics (pull-ups, drive strength, impedance, etc.), and how it interacts with the rest of the module. Undocumented pin usage is not up to standard with our requirements.
+Document every pin you use: what it does, why, anything electrical that matters (pull-ups, drive strength, impedance and so on) and how it works with the rest of the module. Modules with undocumented pins won't be accepted.
 
 ---
 
@@ -43,13 +43,13 @@ Reserved for future GPIOs, system features, or optional high-speed lanes. Leave 
 
 ## Electrical Rules
 
-A few interface-specific things to keep in mind:
+Some things to keep in mind:
 
-- **UART** — 22–100Ω series resistors recommended
-- **SPI** — document clock polarity/phase in your module's profile
-- **I²S** — declare whether your module is clock master or slave
-- **ADC** — specify input impedance; add overvoltage protection
-- **PWM** — logic-level only, add an external driver for any real load
+- UART: 22–100Ω series resistors recommended
+- SPI: document clock polarity/phase in your module's profile
+- I²S: declare whether your module is clock master or slave
+- ADC: specify input impedance; add overvoltage protection
+- PWM: logic-level only, add an external driver for any real load
 
 ---
 
@@ -61,7 +61,7 @@ Modules that use pins beyond the basics will still work on boards that only impl
 
 ## Main board connector pinouts (DART-MX8M-MINI revision)
 
-These tables describe the main board schematic. All four connectors are the Hirose receptacle **DF40C-34DS-0.4V(51)**. The mating plug on every module is **DF40C-34DP-0.4V(51)**.
+These tables describe the main board schematic. All four connectors are the Hirose receptacle DF40C-34DS-0.4V(51). The mating plug on every module is DF40C-34DP-0.4V(51).
 
 - Modules must use KiCad's stock footprint `Connector_Hirose_DF40:Hirose_DF40C-34DP-0.4V_2x17-1MP_P0.4mm`. With it, module pin n meets main board pin n. A footprint with swapped rows puts every signal on the wrong pin.
 - The DF40 is not polarized and can be plugged in turned by 180 degrees. Give each module an outline, a peg or a screw position that prevents this, and mark pin 1.
@@ -227,4 +227,4 @@ These tables describe the main board schematic. All four connectors are the Hiro
 
 J8 fuse note: a 0805L020 fuse can have up to 3.5 ohm after soldering. At 0.2A the voltage at the module can drop by up to 0.7V.
 
-I2C note: the nets are named I2C3, but these SoM pins belong to the **I2C2** controller, so the software must use I2C2. J4 (touch) and J8 share this bus. Do not add strong pull-ups on a module, and do not use the touch controller's address. Addresses already in use on this bus: 0x36 (battery gauge U8 on the main board), 0x38 and 0x3E. Do not reuse them.
+I2C note: the nets are named I2C3, but these SoM pins belong to the I2C2 controller, so the software must use I2C2. J4 (touch) and J8 share this bus. Do not add strong pull-ups on a module, and do not use the touch controller's address. Addresses already in use on this bus: 0x36 (battery gauge U8 on the main board), 0x38 and 0x3E. Do not reuse them.

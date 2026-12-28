@@ -1,9 +1,8 @@
 # Older case, for the Khadas TS050 screen
 
-Not the current version. Use `case/` unless you have a TS050.
+Use `case/` unless you have a TS050.
 
-
-**Do not print the full set yet.** The screen's cables should be measured on a real screen first, and the main board has not been built yet.
+Do not print the full set yet. The screen's cables should be measured on a real screen first, and the main board has not been built yet.
 
 Size: 78.5 x 137 x 21.1 mm (the first version was 83.5 mm wide and 24.6 mm thick). The Wi-Fi screw hole is at (144.50, 127.70) on the main board.
 

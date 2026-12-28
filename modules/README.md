@@ -1,6 +1,6 @@
 # PulsePhone plug-in modules
 
-Designed on 2026-12-27. The infrared and audio boards are laid out, checked in KiCad and have order files. The display and camera boards are laid out and checked since 2026-12-28, but have no order files until their cables have been test-folded. Nothing has been built or tested yet.
+Nothing here has been built yet. Infrared and audio have order files. The display and camera boards are laid out, but I want to test fold their cables before making order files.
 
 | Folder | Plugs into | What it is |
 |---|---|---|
@@ -16,7 +16,7 @@ Each folder has the KiCad schematic, a PDF of it and a parts list (`*-parts.csv`
 
 All signals are 3.3V unless noted. Every pin not listed is left open. Pin n here meets pin n on the main board.
 
-**ir_mod (J8)**
+ir_mod (J8)
 
 | Pin | Use |
 |---|---|
@@ -28,7 +28,7 @@ All signals are 3.3V unless noted. Every pin not listed is left open. Pin n here
 | 13 | Infrared receive (GPIO1_IO05). Low while a signal arrives. 30k pull-up inside the receiver |
 | 4, 7, 8, 12 | Ground |
 
-**audio (J5)**
+audio (J5)
 
 | Pin | Use |
 |---|---|
@@ -38,7 +38,7 @@ All signals are 3.3V unless noted. Every pin not listed is left open. Pin n here
 | 4 to 7, 10, 12 | Ground |
 | 13, 14 | Kept open for a microphone later |
 
-**display_adapter (J4)**
+display_adapter (J4)
 
 | Pin | Use |
 |---|---|
@@ -68,15 +68,15 @@ The files are in `ir_mod/pcbway_order/` and `audio/pcbway_order/`: the board fil
 |---|---|---|
 | Size | 21.4 x 13.8 mm | 12.2 x 15.2 mm |
 | Layers, copper | 2, 1 oz | 2, 1 oz |
-| **Thickness** | **1.0 mm** (not the usual 1.6) | **1.0 mm** (not the usual 1.6) |
+| Thickness | 1.0 mm (not the usual 1.6) | 1.0 mm (not the usual 1.6) |
 | Smallest track and gap | 6 mil | 6 mil |
 | Smallest hole | 0.3 mm | 0.3 mm |
 | Finish | Lead-free HASL is the cheap one. If PCBWay wants a flatter finish for the 0.4 mm plug, take immersion gold | same |
-| Assembly | **Both sides**: J1 is underneath | **Bottom side only** |
+| Assembly | Both sides: J1 is underneath | Bottom side only |
 
 The boards are small, so PCBWay may ask to make them as a panel. Let it add the panel and its edge rails.
 
-**Stock on 2026-12-27.** LCSC and Newark were read live. Digi-Key and Mouser block automated checks, so those numbers come from search results and may be old.
+Stock on 2026-12-27. LCSC and Newark were read live. Digi-Key and Mouser block automated checks, so those numbers come from search results and may be old.
 
 | Part | Seen in stock |
 |---|---|
@@ -88,7 +88,7 @@ The boards are small, so PCBWay may ask to make them as a panel. Let it add the 
 | Speaker CMS-15113-078L100 | Digi-Key 1,127 (search result). Buy it separately |
 | Resistors and capacitors | LCSC, at least 18,000 of each |
 
-**Check before ordering:** print both boards at full size and lay the real infrared receiver on the paper. Vishay gives its pad sizes but not where they sit against the body, so the footprint assumes 0.5 mm outside the lead edge. Have someone qualified look at the boards too.
+Check before ordering: print both boards at full size and lay the real infrared receiver on the paper. Vishay gives its pad sizes but not where they sit against the body, so the footprint assumes 0.5 mm outside the lead edge. Have someone qualified look at the boards too.
 
 ## Putting the audio board together
 
@@ -110,10 +110,10 @@ Checked with `tools/check_mating.py` against the main board at commit 861f8ab.
 
 Only the schematic and the two cable connector footprints exist. Before the layout:
 
-- **Measure the real TS050 screen and its cable.** J2 and J3 must face the same way, with their openings in line and 13.64 mm between their centres. Seen with the openings at the bottom, J3 is on the left. This comes from Khadas's cable drawing (V11). A mirrored pair would put 5V on the picture signals.
-- **Outline:** turned by 180 degrees, this module shorts 5V and 3.3V to ground, so the outline must prevent that. The largest one is in `case/modules/README.md`.
-- **Underneath:** put nothing above C48 at (110.8, 142.75).
-- **Picture signals:** five pairs at 100 ohm, each pair equal in length, over unbroken ground. `tools/layout_lib.py` can't route such pairs, so do them by hand in KiCad.
+- Measure the real TS050 screen and its cable. J2 and J3 must face the same way, with their openings in line and 13.64 mm between their centres. Seen with the openings at the bottom, J3 is on the left. This comes from Khadas's cable drawing (V11). A mirrored pair would put 5V on the picture signals.
+- Outline: turned by 180 degrees, this module shorts 5V and 3.3V to ground, so the outline must prevent that. The largest one is in `case/modules/README.md`.
+- Underneath: put nothing above C48 at (110.8, 142.75).
+- Picture signals: five pairs at 100 ohm, each pair equal in length, over unbroken ground. `tools/layout_lib.py` can't route such pairs, so do them by hand in KiCad.
 
 ## Sources
 
