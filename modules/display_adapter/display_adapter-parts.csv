@@ -1,0 +1,8 @@
+"Ref","Qty","Value","Part number","Footprint","Rating","Power"
+"C1","1","10uF","","Capacitor_SMD:C_0805_2012Metric","16V X5R",""
+"C2,C4","2","100nF","","Capacitor_SMD:C_0402_1005Metric","16V X7R",""
+"C3","1","10uF","","Capacitor_SMD:C_0603_1608Metric","10V X5R",""
+"J1","1","DF40C-34DP-0.4V(51)","DF40C-34DP-0.4V(51)","Connector_Hirose_DF40:Hirose_DF40C-34DP-0.4V_2x17-1MP_P0.4mm","",""
+"J2","1","FH34SRJ-30S-0.5SH(50)","FH34SRJ-30S-0.5SH(50)","PulseModules:Hirose_FH34SRJ-30S-0.5SH_1x30-1MP_P0.50mm_Horizontal","",""
+"J3","1","FH34SRJ-10S-0.5SH(50)","FH34SRJ-10S-0.5SH(50)","PulseModules:Hirose_FH34SRJ-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal","",""
+"R1","1","10k","","Resistor_SMD:R_0402_1005Metric","",""

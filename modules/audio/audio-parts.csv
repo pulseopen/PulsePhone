@@ -1,0 +1,8 @@
+"Ref","Qty","Value","Part number","Footprint","Rating","Power"
+"C1,C2","2","3.3nF","","Capacitor_SMD:C_0402_1005Metric","50V X7R",""
+"C3","1","10uF","","Capacitor_SMD:C_0603_1608Metric","10V X5R",""
+"C4","1","1uF","","Capacitor_SMD:C_0402_1005Metric","10V X5R",""
+"J1","1","DF40C-34DP-0.4V(51)","DF40C-34DP-0.4V(51)","Connector_Hirose_DF40:Hirose_DF40C-34DP-0.4V_2x17-1MP_P0.4mm","",""
+"LS1","1","CMS-15113-078L100","CMS-15113-078L100","PulseModules:Speaker_SameSky_CMS-15113-078L100_WiresUnderneath","",""
+"R1-R4","4","270k","","Resistor_SMD:R_0402_1005Metric","",""
+"U1","1","PAM8302AAY","PAM8302AAYCR","PulseModules:Diodes_U-DFN3030-8_TypeE","",""

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "filename": "ir_mod.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.153,
+        "min_track_width": 0.153,
+        "min_copper_edge_clearance": 0.3,
+        "min_via_diameter": 0.6,
+        "min_through_hole_diameter": 0.3,
+        "min_via_annular_width": 0.13,
+        "min_hole_to_hole": 0.25,
+        "min_hole_clearance": 0.2,
+        "min_text_height": 0.7,
+        "min_text_thickness": 0.1,
+        "min_silk_clearance": 0.0,
+        "min_resolved_spokes": 1
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.153,
+        "track_width": 0.16,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      }
+    ]
+  }
+}
