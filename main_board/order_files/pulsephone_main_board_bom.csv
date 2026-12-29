@@ -8,12 +8,12 @@
 7,J7,1,Hirose,DM3AT-SF-PEJM5,LCSC C114218,"microSD socket, push-push, card detect",DM3AT-SF-PEJM5,SMD,
 8,SW1,1,Panasonic,EVQ-P7A01P,Digi-Key / Mouser 667-EVQP7A01P,Side push button (on/off),EVQ-P7A01P,SMD,
 9,SW2,1,C&K,PCM12SMTR,LCSC C221841,"Slide switch, SPDT (boot select)",PCM12,SMD,
-10,U1,1,Texas Instruments,TPS63021DSJT,LCSC C2070616,"Buck-boost converter, fixed 3.3 V",VSON-14 (DSJ) 3x4 mm,SMD,TPS63021DSJR (larger reel) is the same chip. Either is fine.
+10,U1,1,Texas Instruments,TPS63021DSJR,Digi-Key 296-27259-1-ND,"Buck-boost converter, fixed 3.3 V",VSON-14 (DSJ) 3x4 mm,SMD,TPS63021DSJT (smaller reel) is the same chip. Use whichever is cheaper.
 11,U4,1,Texas Instruments,TPS63020DSJR,LCSC C15483,"Buck-boost converter, adjustable",VSON-14 (DSJ) 3x4 mm,SMD,
 12,U2,1,Texas Instruments,PCM5102APWR,Digi-Key 296-36707-1-ND,"Audio DAC, stereo, I2S",TSSOP-20,SMD,"If unavailable, ask before using PCM5100APWR (LCSC C131154, 481 in stock): same package and pinout, more background noise (100 dB against 112 dB)."
 13,U3,1,Microchip,MIC2877-5.0YFT-TR,Mouser 579-MIC28775.0YFT-TR,5 V boost converter,UQFN-8 2x2 mm,SMD,Fixed 5.0 V version only. The -A (adjustable) version will not work on this board. Factory lead time is about a year.
 14,U5,1,TOP POWER ASIC,TP4056-42-ESOP8,LCSC C16581,"Li-ion charger, 1 A, 4.2 V",ESOP-8,SMD,
-15,U6,1,Abracon,AB-557-03-HCHC-F-L-C-T,Digi-Key 535-12017-1-ND,"PCIe clock generator, dual 100 MHz HCSL",QFN-14 3.2x2.5 mm,SMD,Exact part only.
+15,U6,1,Microchip,DSC557-0344FI0T,Digi-Key (search the part number),"PCIe clock generator, dual 100 MHz HCSL",QFN-14 2.5x3.2 mm,SMD,"Exact part only. The 44 in the number (HCSL on both outputs) must not change. Abracon AB-557-03-HCHC-F-L-C-T also works, but costs more."
 16,U7,1,Texas Instruments,BQ29728DSER,LCSC C3682679,Single-cell battery protector,WSON-6 1.5x1.5 mm,SMD,Exact part only: other BQ297xx versions trip at different limits.
 17,U8,1,Analog Devices / Maxim,MAX17048G+T10,LCSC C2682616,"Battery gauge, single cell, I2C",TDFN-8-EP 2x2 mm (T822+3),SMD,TDFN version only. Do not use MAX17048X+ (ball package) or MAX17049 (two cells).
 18,"Q1, Q2",2,Texas Instruments,CSD13202Q2,LCSC C187839,"N-channel MOSFET, 12 V",SON 2x2 mm (DQK),SMD,

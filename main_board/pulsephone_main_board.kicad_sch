@@ -41696,7 +41696,7 @@
 				)
 			)
 		)
-		(property "Value" "AB-557-03-HCHC-F-L-C-T"
+		(property "Value" "DSC557-0344FI0T"
 			(at 273.05 252.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41717,7 +41717,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.farnell.com/datasheets/3552095.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/268/DSC557_03_Two_Output_PCIe_Gen1_2_3_4_Clock_Generat-1917017.pdf"
 			(at 273.05 275.59 0)
 			(hide yes)
 			(show_name no)
@@ -41739,7 +41739,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Abracon"
+		(property "Manufacturer" "Microchip"
 			(at 273.05 275.59 0)
 			(hide yes)
 			(show_name no)
@@ -41750,7 +41750,7 @@
 				)
 			)
 		)
-		(property "MPN" "AB-557-03-HCHC-F-L-C-T"
+		(property "MPN" "DSC557-0344FI0T"
 			(at 273.05 275.59 0)
 			(hide yes)
 			(show_name no)

@@ -65,6 +65,12 @@ Why 5/5 mil: the board has about 500 places with gaps between 5 and 6 mil. The p
 > H5: please keep its 3.0 mm hole unplated.
 > Please send photos of the first assembled board before you finish the rest.
 
+## Before ordering from this branch
+
+U6 is now the Microchip DSC557-0344FI0T. The pins match the old Abracon part, but its pad drawing has not been compared with the board yet. Check it first, or put the Abracon part back in the parts list. The reasons and prices are in [COST.md](COST.md).
+
+Four assembled boards still fit PCBWay's $29 labour offer (4 x 146 = 584 parts, the limit is 600). Five do not.
+
 ## Which computer module fits this board
 
 - Buy a module without "WBE" in its name. Three pins that are now ground carry signals on "WBE" modules.
