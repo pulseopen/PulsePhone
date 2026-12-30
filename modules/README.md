@@ -62,6 +62,8 @@ display_adapter (J4)
 
 ## Ordering the infrared and audio boards
 
+To order both together on one panel, use [ordering/ir_audio_panel](../ordering/ir_audio_panel/). The files below are for ordering each board alone.
+
 The files are in `ir_mod/pcbway_order/` and `audio/pcbway_order/`: the board files (`*_gerbers.zip`), the parts list (`*_bom.csv`) and the part positions (`*_positions.csv`). Nothing has been ordered.
 
 | PCBWay setting | ir_mod | audio |

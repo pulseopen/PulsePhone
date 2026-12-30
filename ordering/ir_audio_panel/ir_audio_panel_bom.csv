@@ -1,0 +1,14 @@
+﻿Item #,Designator,Qty,Manufacturer,Mfg Part #,Distributor Part #,Description / Value,Package/Footprint,Type,Your Instructions / Notes
+1,"C1_IR, C2_IR, C3_AU",3,Samsung,CL10A106MA8NRNC,LCSC C96446,"Capacitor, 10 uF, 25 V, X5R, 20%",0603,SMD,
+2,C3_IR,1,Samsung,CL05B104KO5NNNC,LCSC C1525,"Capacitor, 100 nF, 16 V, X7R, 10%",0402,SMD,
+3,D1_IR,1,Vishay,VSMB2020X01,Digi-Key / Mouser,"Infrared LED, 940 nm, gullwing leads",2.3x2.3 mm gullwing,SMD,"Exact part only. Pad 1, next to the white dot, is the CATHODE."
+4,"J1_IR, J1_AU",2,Hirose,DF40C-34DP-0.4V(51),Mouser 798-DF40C-34DP-04V51,"Board-to-board plug, 34 pin, 0.4 mm",DF40C-34DP,SMD,On the BOTTOM side. Exact part only: it must mate with DF40C-34DS-0.4V(51) at 1.5 mm.
+5,Q1_IR,1,Diodes Inc.,DMG2302U-7,LCSC C96613,"N-channel MOSFET, 20 V",SOT-23,SMD,
+6,"R1_IR, R2_IR",2,UNI-ROYAL,0402WGF1000TCE,LCSC C25076,"Resistor, 100 ohm, 1%",0402,SMD,
+7,R3_IR,1,UNI-ROYAL,0402WGF1003TCE,LCSC C25741,"Resistor, 100 kohm, 1%",0402,SMD,
+8,R4_IR,1,UNI-ROYAL,1206W4F220JT5E,LCSC C17958,"Resistor, 22 ohm, 1%, 0.25 W",1206,SMD,Must be 0.25 W or more.
+9,U1_IR,1,Vishay,TSOP75338TT,LCSC C499550 / Newark 99R2084,"Infrared receiver, 38 kHz, top view",SMD-4P 6.8x3 mm,SMD,Exact part only. The TT version looks up; the TR version looks sideways and will not work.
+10,"C1_AU, C2_AU",2,Samsung,CL05B332KB5NNNC,LCSC C26404,"Capacitor, 3.3 nF, 50 V, X7R, 10%",0402,SMD,
+11,C4_AU,1,Samsung,CL05A105KA5NQNC,LCSC C52923,"Capacitor, 1 uF, 25 V, X5R, 10%",0402,SMD,Do not replace with a taller part.
+12,"R1_AU, R2_AU, R3_AU, R4_AU",4,UNI-ROYAL,0402WGF2703TCE,LCSC C25770,"Resistor, 270 kohm, 1%",0402,SMD,
+13,U1_AU,1,Diodes Inc.,PAM8302AAYCR,Newark / Digi-Key,"Class D audio amplifier, mono",U-DFN3030-8 (3x3 mm),SMD,Exact part only: the AS and AD versions are other packages.

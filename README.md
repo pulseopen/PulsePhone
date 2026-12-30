@@ -38,6 +38,7 @@ This is an untested design. Have someone qualified look over the boards and the 
 ```
 main_board/          main board, order files, checks, simulation
 modules/             plug-in boards
+ordering/            infrared and audio on one panel, order files
 case/                case for the EastRising screen
 case_khadas_ts050/   older case for the Khadas screen
 display/             earlier display board
