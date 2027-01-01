@@ -19,7 +19,7 @@ Nothing from the current design has been ordered, built or printed yet.
 
 - [Main board](main_board/): routed, order files ready.
 - [Infrared](modules/ir_mod/) and [audio](modules/audio/) modules: order files ready.
-- Display ([driver board](modules/display_er/), [plug board](modules/display_plug/)) and [camera](modules/camera/): laid out. I need to test fold the cables before making order files.
+- Display ([driver board](modules/display_er/), [plug board](modules/display_plug/)) and [camera](modules/camera/): laid out. I need to test fold the display cable before making its order files.
 - [Case](case/): modelled around the EastRising ER-TFT050-10 screen.
 - [Power-on guide](docs/): still being written.
 

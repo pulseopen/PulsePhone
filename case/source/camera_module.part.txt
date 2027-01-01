@@ -4,17 +4,16 @@ part "Camera board" {
   material "FR4" (density: 1850 kg/m3)
   color "#5b3f8c"
   bought
-  // Outline and heights from modules/camera. The long side must point the way shown, so a turned board is stopped
-  sketch plan on xy(board.z1 + 1.5 mm) { outline = polygon([[-4.375 mm, 62.48 mm], [26.715 mm, 62.48 mm], [26.715 mm, 43.27 mm], [5.785 mm, 43.27 mm], [5.785 mm, 54.6 mm], [2 mm, 54.6 mm], [-4.375 mm, 54.6 mm]]) - rect(9.2 mm, 9.2 mm, center: [21.005 mm, 49 mm], corner: 0.5 mm) }
-  sheet = extrude(plan, 1 mm)
-  sketch plug_plan on xy(board.z1 + 0.35 mm) { plug = rect(8.32 mm, 1.86 mm, center: [1.545 mm, 58.965 mm]) }
+  // Outline and heights from modules/camera. It sits on the camera spacer, 3.6 mm above the main board
+  let under = board.z1 + 3.6 mm
+  sketch plan on xy(under) { outline = polygon([[-11.35 mm, 62.485 mm], [8.95 mm, 62.485 mm], [8.95 mm, 54.655 mm], [15.15 mm, 54.655 mm], [15.15 mm, 43.275 mm], [-11.35 mm, 43.275 mm]]) }
+  sheet = extrude(plan, 0.8 mm)
+  sketch plug_plan on xy(under - 1.15 mm) { plug = rect(8.32 mm, 1.86 mm, center: [1.55 mm, 58.965 mm]) }
   plug = extrude(plug_plan, 1.2 mm)
-  sketch socket_plan on sheet.top { socket = rect(4 mm, 6.4 mm, center: [12.505 mm, 49 mm]) }
-  socket = extrude(socket_plan, 1.35 mm)
-  sketch parts_plan on sheet.top {
-    left_parts = rect(8 mm, 6 mm, center: [0.8 mm, 58.2 mm])
-    right_parts = rect(11.6 mm, 7.2 mm, center: [20.8 mm, 58.1 mm])
-  }
+  // The camera's socket is on the underside, so the cable plugs in from below and stays flat
+  sketch socket_plan on xy(under - 1.35 mm) { socket = rect(4 mm, 6.4 mm, center: [-6.99 mm, 49.005 mm]) }
+  socket = extrude(socket_plan, 1.4 mm)
+  sketch parts_plan on sheet.top { parts = rect(21.6 mm, 10.4 mm, center: [0.5 mm, 49.2 mm]) }
   parts = extrude(parts_plan, 0.95 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

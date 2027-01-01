@@ -19,6 +19,8 @@ With the back off you can reach the modules, the SD card, the Wi-Fi card and the
 
 ## Files
 
+The STEP file, the picture and the files for the camera in `modules/` still show the earlier camera board with the folded cable. The printed parts are the same for both.
+
 - `pulsephone_case.step`: the whole model, for any CAD program
 - `print_plate_1.3mf`, `print_plate_2.3mf`: the printed parts laid out on a 256 mm bed
 - `blank_mod_plate.3mf`: a blank plate for an empty mod port
@@ -36,7 +38,7 @@ The part positions match the routed main board: module connectors, USB, serial, 
 ## Plates
 
 - `ir_plate.part` goes over the mod port with the infrared module. It has a 5 x 3 mm opening over the LED and a 9 x 4 mm opening over the receiver.
-- `camera_plate.part` goes over the camera (LI-OV5640-MIPI-AF), with a 9.6 mm square opening for its head. Its two screws sit diagonally, clear of the folded camera cable. It does not swap with the mod plates.
+- `camera_plate.part` goes over the camera (LI-OV5640-MIPI-AF), with a 9.6 mm square opening for its head. Its two screws sit diagonally, beside the camera board. It does not swap with the mod plates.
 - `plate.part` is a blank plate for an empty mod port, in `blank_mod_plate.3mf`. The other print files hold the camera plate and the infrared plate.
 - The lens sits almost flush with the back and has no cover, so it can get scratched.
 - The infrared openings are open to dust. A film that lets infrared through can be glued behind them.
@@ -51,7 +53,7 @@ The part positions match the routed main board: module connectors, USB, serial, 
 | Battery | 57 x 70 x 4.6 mm, plus 0.7 mm to swell and 4.5 mm spare length | `battery.part` |
 | Height above the board | 5.8 mm (computer module 5.13 mm, from its V3 data sheet, page 92. Placed with Variscite's 3D model, V3.1) | `board.part` |
 | Power switch tip | in the middle of a 1.35 mm high switch | `button.part` |
-| Camera head and folded cable | calculated from the maker's drawing, to be checked with a test fold. The cable runs between the two boards, 1.5 mm apart, over 1.25 mm high capacitors (C16, C22, C26, C29 on the main board). That leaves 0.25 mm for the cable | `camera.part`, `camera_plate.part` |
+| Camera head and flat cable | sizes from the maker's 3D file, not measured on a real camera. The lens ends 0.5 mm below the back | `camera.part`, `camera_plate.part` |
 | Way of making it | filament printer, PETG | every printed part |
 
 ## Chosen parts
@@ -59,7 +61,7 @@ The part positions match the routed main board: module connectors, USB, serial, 
 - Screen: EastRising ER-TFT050-10 with touch, 70.5 x 133 x 3.74 mm. Its tails leave the bottom edge.
 - Battery: 57 x 70 x 4.6 mm. The 60 x 92 x 5 mm pack does not fit together with the display board behind the screen.
 - Display boards: `modules/display_er` (behind the screen) and `modules/display_plug` (on J4), joined by a 30-way 0.5 mm flat cable, 15.5 mm wide.
-- Camera board: `modules/camera`, on J3. The camera's head goes through the hole in it and rests on the main board on an insulating pad, 1.65 mm thick at most including its adhesive.
+- Camera: `modules/camera_spacer` goes on J3 and `modules/camera` on top of it. The camera plugs in from below, so its cable lies flat between the two boards. Its head rests on the main board on an insulating pad, 1.7 mm thick at most including its adhesive.
 
 ### How the screen is held
 
@@ -84,12 +86,12 @@ The folds are calculated, not tried. Behind the screen there is 1.7 mm for the t
 
 ## Modules that cannot go in backwards
 
-The connector allows it, so the outside of each module board has to prevent it. The files in `modules/` are the largest outlines that fit. `camera_module.part` now shows the real camera board, which has the same outside.
+The connector allows it, so the outside of each module board has to prevent it. The files in `modules/` are the largest outlines that fit, except for the camera: its board now sits higher, on a spacer, and its outline is in `modules/camera`.
 Each has a long side that must be kept. Turned 180 degrees, it hits something:
 
 | Module | Stopped by |
 |---|---|
-| Camera (J3) | raised wall at the top edge |
+| Camera (J3) | raised wall at the top edge, but only just: the wall is 3.9 mm high and the board sits at 3.6 mm. Turned round, its contacts can touch, and the back does not close. No supply reaches the camera board that way |
 | Display (J4) | raised wall and standoff at the lower left |
 | Audio (J5) | raised wall at the bottom edge |
 | Mod port (J8) | the Wi-Fi card and its screw, so only while a card is fitted |

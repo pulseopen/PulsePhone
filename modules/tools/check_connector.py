@@ -133,6 +133,8 @@ def compare(table, board, module, ref, filename):
         main = ALIASES.get(board[pin], board[pin])
         name = nets[pin]
         mod = aliases.get(name, ALIASES.get(name, name))
+        if expected is None and name and re.fullmatch(r"NC\d+", name):
+            mod = None                            # free contact that the camera spacer only passes on
         if expected == main == "GND" and mod is None:
             warn = ref in ("J5", "J8") and has_ground
             results[pin] = "WARNING open GND" if warn else "ERROR open GND"

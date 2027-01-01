@@ -41,8 +41,8 @@ t = t[:i]+t[i:j].replace("(size 0.58 0.58)", "(size 0.56 0.56)")+"(solder_mask_m
 (pretty/"LP5907_X2SON.kicad_mod").write_text(t.replace(f'"{name}"', '"LP5907_X2SON"'), encoding="utf8")
 
 s = m.Sheet("camera", "PulsePhone   /   Leopard LI-OV5640-MIPI-AF", [
-    (20,29,"J1 mates with J3. Route CLK, D0 and D1 as direct 100 ohm differential pairs."),
-    (119,40,"J2   /   Board top, tail up. Pin 1 at upper right."),
+    (20,29,"J1 mates with J3 through the camera spacer. Route CLK, D0 and D1 as direct 100 ohm differential pairs."),
+    (119,40,"J2   /   On the underside. Seen from below with the tail up, pin 1 at upper right."),
     (205,29,"01    Switched supplies   /   250 mA each"),
     (205,130,"02    Active-low supervisors   /   CT open, 12 to 28 ms per stage"),
     (20,143,"03    Camera domain   /   1.8 V"),

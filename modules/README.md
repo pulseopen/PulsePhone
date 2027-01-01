@@ -1,13 +1,13 @@
 # PulsePhone plug-in modules
 
-Nothing here has been built yet. Infrared and audio have order files. The display and camera boards are laid out, but I want to test fold their cables before making order files.
+Nothing here has been built yet. Infrared and audio have order files. The display and camera boards are laid out. I want to test fold the display cable before making its order files. The camera cable stays flat, and its order files are not made yet.
 
 | Folder | Plugs into | What it is |
 |---|---|---|
 | `ir_mod/` | J8 | Infrared remote control, and the template for other mods |
 | `audio/` | J5 | One speaker and its amplifier, no microphone |
 | `display_er/` and `display_plug/` | J4 | The EastRising ER-TFT050-10 touch screen: a driver board, a plug board and a flat cable |
-| `camera/` | J3 | Leopard LI-OV5640-MIPI-AF camera |
+| `camera_spacer/` and `camera/` | J3 | Leopard LI-OV5640-MIPI-AF camera: a small spacer board with the camera board on top |
 | `display_adapter/` | J4 | Earlier version for Khadas's TS050 screen, schematic only, not used |
 
 Each folder has the KiCad schematic, a PDF of it and a parts list (`*-parts.csv`).

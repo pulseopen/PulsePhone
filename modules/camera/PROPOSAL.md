@@ -1,6 +1,6 @@
 # Choosing the camera
 
-These notes were written before the board was laid out. The pick is the Leopard LI-OV5640-MIPI-AF, and a sample still has to pass the fold test. [Leopard Rev 2.2](https://leopardimaging.com/wp-content/uploads/2024/10/LI-OV5640-MIPI-AF_SPEC.pdf) p. 5 gives the pinout. Page 6 marks V2.2 and AXK824145 on the lens face. Verify suffix WG before using [Panasonic AXK724147G](https://industry.panasonic.com/global/en/products/control/connector/base-fpc/number/axk724147g), P4, 0.4 mm pitch, 1.5 mm mated.
+These notes were written before the board was laid out. The pick is the Leopard LI-OV5640-MIPI-AF. The fold described below is dropped: Leopard says 1.3 mm is too tight, so the cable now stays flat (see [README](README.md)). [Leopard Rev 2.2](https://leopardimaging.com/wp-content/uploads/2024/10/LI-OV5640-MIPI-AF_SPEC.pdf) p. 5 gives the pinout. Page 6 marks V2.2 and AXK824145 on the lens face. Verify suffix WG before using [Panasonic AXK724147G](https://industry.panasonic.com/global/en/products/control/connector/base-fpc/number/axk724147g), P4, 0.4 mm pitch, 1.5 mm mated.
 
 ## Two-lane CSI-2 to J3
 
