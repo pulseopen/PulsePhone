@@ -5,8 +5,8 @@
  *
  * Only for a compute module WITHOUT the "LD" option.
  *
- * DRAFT: compiled, never run. The kernel does not know this panel yet, so
- * the screen stays dark until panel-ilitek-ili9881c.c has an entry for it.
+ * DRAFT: compiled, never run. Needs er-tft050-10-panel.patch, or the screen
+ * stays dark.
  */
 
 /dts-v1/;

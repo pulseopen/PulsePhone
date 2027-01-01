@@ -8,6 +8,7 @@ The device tree tells Linux what is wired to which pin of the computer module. T
 | `imx8mm-pulsephone-display-er.dtso` | EastRising screen and touch (J4) |
 | `imx8mm-pulsephone-camera-ov5640.dtso` | Leopard camera (J3) |
 | `imx8mm-pulsephone-ir.dtso` | Infrared module (J8) |
+| `er-tft050-10-panel.patch` | Teaches the kernel's ILI9881C driver this screen |
 | `pulsephone.config` | Kernel drivers that Variscite's configuration leaves out |
 
 The `.dtso` files are overlays, one per plug-in module. For the first boot use only the main board file. Add one module at a time after that.
@@ -16,8 +17,9 @@ The `.dtso` files are overlays, one per plug-in module. For the first boot use o
 
 Base: Variscite's kernel, [varigit/linux-imx](https://github.com/varigit/linux-imx), branch `6.6-2.2.x-imx_var01`, commit `6165ba5f89b1`. It holds the module's own file, `imx8mm-var-dart.dtsi`.
 
-1. Copy the `.dts` and `.dtso` files to `arch/arm64/boot/dts/freescale/` and `pulsephone.config` to `arch/arm64/configs/`.
-2. Add to the `Makefile` in that `freescale` folder:
+1. Apply the screen patch from the kernel folder: `git am er-tft050-10-panel.patch`. Without it everything works except the screen.
+2. Copy the `.dts` and `.dtso` files to `arch/arm64/boot/dts/freescale/` and `pulsephone.config` to `arch/arm64/configs/`.
+3. Add to the `Makefile` in that `freescale` folder:
 
    ```make
    DTC_FLAGS_imx8mm-pulsephone := -@
@@ -30,7 +32,7 @@ Base: Variscite's kernel, [varigit/linux-imx](https://github.com/varigit/linux-i
    dtb-$(CONFIG_ARCH_MXC) += imx8mm-pulsephone-full.dtb
    ```
 
-3. Build:
+4. Build:
 
    ```sh
    export ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-
@@ -38,7 +40,7 @@ Base: Variscite's kernel, [varigit/linux-imx](https://github.com/varigit/linux-i
    make -j$(nproc) Image modules dtbs
    ```
 
-4. Tell U-Boot to load `imx8mm-pulsephone.dtb`. In Variscite's U-Boot this should be the `fdt_file` variable. Check with `printenv`.
+5. Tell U-Boot to load `imx8mm-pulsephone.dtb`. In Variscite's U-Boot this should be the `fdt_file` variable. Check with `printenv`.
 
 ## Bus addresses
 
@@ -66,9 +68,9 @@ Base: Variscite's kernel, [varigit/linux-imx](https://github.com/varigit/linux-i
 
 ## Not checked, or known not to work yet
 
-1. **Screen stays dark.** The kernel driver `panel-ilitek-ili9881c.c` has no entry for `eastrising,er-tft050-10`. It needs the seller's start-up commands and timing ([ER-TFT050-10_Tutorial_Initial.zip](https://www.buydisplay.com/download/initial/ER-TFT050-10_Tutorial_Initial.zip)). Touch does not depend on this.
+1. **Screen timing is a guess.** The start-up commands are the seller's, all 186 of them, copied without changes. Their file gives no timing, so the patch uses that of another 5 inch 720x1280 panel with the same controller (`lhr050h41`): 62 MHz, about 60 pictures a second. If the picture rolls, flickers or is shifted, change `er_tft050_10_default_mode` first.
 2. **TPM chip.** It is optional on the V3 module and not covered here. A module that has it also needs Variscite's `imx8mm-var-dart-tpm.dtso`.
-3. **Full kernel build.** Only the device tree files were compiled, not the whole kernel, and the Makefile lines above were not run.
+3. **Full kernel build.** The configuration, the device tree files, and the screen, battery gauge, sound chip and infrared sender drivers were compiled with the steps above. The whole kernel was not.
 4. **Reboot may still hang.** Firmware that runs before Linux also takes part in a reboot, and this file can't change that. If it hangs, hold the power button.
 5. **SD card detection** assumes the socket pulls the pin low with a card in. If the card isn't found, replace `cd-gpios` with `broken-cd`.
 6. **Sound.** The path that turns the amplifier on is only known to compile. If the sound card is missing, delete the `aux-devs`, `widgets` and `routing` lines first. The master clock is 256 times the sample rate.
